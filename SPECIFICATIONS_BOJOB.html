@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOJOB &mdash; Sp&eacute;cifications Techniques et Fonctionnelles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #0a0a0f; --card: #12121a; --border: rgba(255,255,255,0.08); --text: #b0adb0; --white: #f0eef0; --brand: #e8773a; --purple: #8b5cf6; --green: #22c55e; --blue: #3b82f6; --cyan: #06b6d4; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.8; }
+        .page { max-width: 900px; margin: 0 auto; padding: 60px 40px; }
+
+        /* Cover */
+        .cover { text-align: center; padding: 120px 40px; border-bottom: 1px solid var(--border); margin-bottom: 60px; }
+        .cover__logo { font-size: 3rem; font-weight: 700; color: var(--white); letter-spacing: -0.02em; }
+        .cover__logo span { color: var(--brand); }
+        .cover__title { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--white); margin: 20px 0 12px; }
+        .cover__version { font-size: 0.9rem; color: var(--text); }
+        .cover__badge { display: inline-block; padding: 6px 20px; border-radius: 100px; border: 1px solid var(--brand); color: var(--brand); font-size: 0.8rem; font-weight: 600; margin-top: 20px; }
+
+        /* TOC */
+        .toc { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px 40px; margin-bottom: 60px; }
+        .toc h2 { font-size: 1.1rem; color: var(--white); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+        .toc ol { padding-left: 20px; }
+        .toc li { margin-bottom: 8px; }
+        .toc a { color: var(--brand); text-decoration: none; font-weight: 500; }
+        .toc a:hover { text-decoration: underline; }
+
+        /* Sections */
+        h1 { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--white); margin: 80px 0 12px; padding-bottom: 12px; border-bottom: 2px solid var(--brand); }
+        h2 { font-size: 1.3rem; color: var(--white); margin: 40px 0 12px; font-weight: 600; }
+        h3 { font-size: 1.05rem; color: var(--brand); margin: 28px 0 8px; font-weight: 600; }
+        p { margin-bottom: 14px; }
+
+        /* Lists */
+        ul, ol { padding-left: 24px; margin-bottom: 16px; }
+        li { margin-bottom: 6px; }
+        li strong { color: var(--white); }
+
+        /* Tables */
+        table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; background: var(--card); border-radius: 12px; overflow: hidden; border: 1px solid var(--border); }
+        th { text-align: left; padding: 12px 16px; background: rgba(255,255,255,0.03); color: var(--white); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; border-bottom: 1px solid var(--border); }
+        td { padding: 10px 16px; font-size: 0.88rem; border-bottom: 1px solid rgba(255,255,255,0.04); }
+        tr:hover td { background: rgba(255,255,255,0.02); }
+
+        /* Code blocks */
+        pre { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px; overflow-x: auto; font-size: 0.82rem; line-height: 1.6; margin: 16px 0 24px; color: var(--text); }
+        code { font-family: 'JetBrains Mono', 'Fira Code', monospace; font-size: 0.85em; background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 4px; color: var(--brand); }
+
+        /* Callout */
+        .callout { background: rgba(232,119,58,0.08); border: 1px solid rgba(232,119,58,0.2); border-left: 4px solid var(--brand); border-radius: 8px; padding: 16px 20px; margin: 20px 0; }
+        .callout--warning { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.2); border-left-color: #ef4444; }
+        .callout strong { color: var(--white); }
+
+        /* Agent card */
+        .agent-spec { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin: 20px 0; }
+        .agent-spec__header { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+        .agent-spec__color { width: 12px; height: 12px; border-radius: 50%; }
+        .agent-spec__name { font-size: 1.15rem; font-weight: 700; color: var(--white); }
+        .agent-spec__role { font-size: 0.85rem; color: var(--text); }
+
+        /* Architecture diagram */
+        .arch-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; margin: 20px 0; text-align: center; }
+        .arch-row { display: flex; gap: 12px; justify-content: center; margin: 12px 0; flex-wrap: wrap; }
+        .arch-item { background: rgba(255,255,255,0.04); border: 1px solid var(--border); border-radius: 8px; padding: 10px 18px; font-size: 0.82rem; font-weight: 600; color: var(--white); }
+        .arch-item--brand { border-color: var(--brand); color: var(--brand); }
+        .arch-item--purple { border-color: var(--purple); color: var(--purple); }
+        .arch-item--green { border-color: var(--green); color: var(--green); }
+        .arch-item--blue { border-color: var(--blue); color: var(--blue); }
+        .arch-arrow { font-size: 1.2rem; color: var(--text); margin: 6px 0; }
+
+        /* Print */
+        @media print {
+            body { background: #fff; color: #333; }
+            .page { max-width: 100%; }
+            h1 { color: #000; border-color: var(--brand); }
+            h2, h3 { color: #000; }
+            table { border: 1px solid #ccc; }
+            th { background: #f5f5f5; color: #000; }
+            pre { background: #f8f8f8; border-color: #ddd; }
+        }
+
+        /* Scroll */
+        html { scroll-behavior: smooth; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 3px; }
+    </style>
+</head>
+<body>
+
+<div class="cover">
+    <div class="cover__logo">Bo<span>job</span></div>
+    <div class="cover__title">Sp&eacute;cifications Techniques et Fonctionnelles</div>
+    <div class="cover__version">Version 1.0 &mdash; 9 avril 2026</div>
+    <div class="cover__badge">Document confidentiel &mdash; Usage interne</div>
+</div>
+
+<div class="page">
+
+<!-- TOC -->
+<div class="toc" id="toc">
+    <h2>Table des mati&egrave;res</h2>
+    <ol>
+        <li><a href="#s1">Pr&eacute;sentation g&eacute;n&eacute;rale</a></li>
+        <li><a href="#s2">Architecture technique</a></li>
+        <li><a href="#s3">Sp&eacute;cifications fonctionnelles</a></li>
+        <li><a href="#s4">Mod&egrave;le de donn&eacute;es</a></li>
+        <li><a href="#s5">APIs et int&eacute;grations</a></li>
+        <li><a href="#s6">Agents IA &mdash; Catalogue complet</a></li>
+        <li><a href="#s7">Syst&egrave;me de prospection automatis&eacute;e</a></li>
+        <li><a href="#s8">G&eacute;n&eacute;ration de contenus personnalis&eacute;s</a></li>
+        <li><a href="#s9">Pages et interfaces</a></li>
+        <li><a href="#s10">Infrastructure et d&eacute;ploiement</a></li>
+        <li><a href="#s11">S&eacute;curit&eacute;</a></li>
+        <li><a href="#s12">Roadmap</a></li>
+    </ol>
+</div>
+
+
+<!-- SECTION 1 -->
+<h1 id="s1">1. Pr&eacute;sentation g&eacute;n&eacute;rale</h1>
+
+<h2>1.1 Vision du projet</h2>
+<p>Bojob est une plateforme SaaS B2B qui d&eacute;ploie une &eacute;quipe d&rsquo;agents IA autonomes pour automatiser les t&acirc;ches administratives, comptables, juridiques, commerciales et marketing des TPE/PME fran&ccedil;aises.</p>
+<p>La proposition de valeur unique repose sur une <strong>approche de prospection invers&eacute;e</strong> : identifier les entreprises qui recrutent des profils administratifs (assistants, secr&eacute;taires, comptables) et leur d&eacute;montrer qu&rsquo;une &eacute;quipe d&rsquo;agents IA peut accomplir ces t&acirc;ches pour une fraction du co&ucirc;t d&rsquo;un salari&eacute;.</p>
+
+<h2>1.2 Positionnement march&eacute;</h2>
+<table>
+    <tr><th>Crit&egrave;re</th><th>D&eacute;tail</th></tr>
+    <tr><td><strong>Segment cible</strong></td><td>TPE/PME fran&ccedil;aises de 1 &agrave; 50 salari&eacute;s</td></tr>
+    <tr><td><strong>Secteurs prioritaires</strong></td><td>Cabinets d&rsquo;avocats, cabinets comptables, agences immobili&egrave;res, professions lib&eacute;rales, PME industrielles</td></tr>
+    <tr><td><strong>Concurrence directe</strong></td><td>Limova.ai, Artisan.co</td></tr>
+    <tr><td><strong>Diff&eacute;renciation</strong></td><td>Approche par l&rsquo;offre d&rsquo;emploi, livrables pr&eacute;-g&eacute;n&eacute;r&eacute;s, vid&eacute;o personnalis&eacute;e avec avatar IA</td></tr>
+</table>
+
+<h2>1.3 Mod&egrave;le &eacute;conomique</h2>
+<table>
+    <tr><th>Forfait</th><th>Prix</th><th>Inclus</th></tr>
+    <tr><td><strong>Essentiel</strong></td><td>169,90&nbsp;&euro;/mois</td><td>3 agents IA, 1&nbsp;000 t&acirc;ches/mois, int&eacute;grations de base</td></tr>
+    <tr><td><strong>Pro</strong></td><td>219,90&nbsp;&euro;/mois</td><td>9 agents IA, t&acirc;ches illimit&eacute;es, toutes int&eacute;grations, support prioritaire</td></tr>
+    <tr><td><strong>Business+</strong></td><td>Sur devis</td><td>Agents personnalis&eacute;s, int&eacute;grations custom, SLA garanti, account manager</td></tr>
+</table>
+
+
+<!-- SECTION 2 -->
+<h1 id="s2">2. Architecture technique</h1>
+
+<h2>2.1 Vue d&rsquo;ensemble</h2>
+
+<div class="arch-box">
+    <div style="font-size:0.75rem;color:var(--text);margin-bottom:8px;">COUCHE PR&Eacute;SENTATION</div>
+    <div class="arch-row">
+        <div class="arch-item arch--brand">HTML/CSS/JS</div>
+        <div class="arch-item">Netlify CDN</div>
+        <div class="arch-item">Pages statiques</div>
+    </div>
+    <div class="arch-arrow">&darr;</div>
+    <div style="font-size:0.75rem;color:var(--text);margin-bottom:8px;">COUCHE ORCHESTRATION</div>
+    <div class="arch-row">
+        <div class="arch-item arch-item--purple">n8n Webhooks</div>
+        <div class="arch-item arch-item--purple">5 workflows</div>
+        <div class="arch-item arch-item--purple">Cron 12h</div>
+    </div>
+    <div class="arch-arrow">&darr;</div>
+    <div style="font-size:0.75rem;color:var(--text);margin-bottom:8px;">COUCHE DONN&Eacute;ES</div>
+    <div class="arch-row">
+        <div class="arch-item arch-item--green">Airtable</div>
+        <div class="arch-item arch-item--green">Table Prospects</div>
+    </div>
+    <div class="arch-arrow">&darr;</div>
+    <div style="font-size:0.75rem;color:var(--text);margin-bottom:8px;">COUCHE IA &amp; G&Eacute;N&Eacute;RATION</div>
+    <div class="arch-row">
+        <div class="arch-item arch-item--blue">Claude API</div>
+        <div class="arch-item arch-item--blue">HeyGen</div>
+        <div class="arch-item arch-item--blue">ElevenLabs</div>
+        <div class="arch-item arch-item--blue">Puppeteer</div>
+    </div>
+</div>
+
+<h2>2.2 Stack technologique</h2>
+<table>
+    <tr><th>Composant</th><th>Technologie</th></tr>
+    <tr><td>Frontend</td><td>HTML5, CSS3, JavaScript ES5 (vanilla)</td></tr>
+    <tr><td>Backend</td><td>n8n (Node.js), Python 3</td></tr>
+    <tr><td>Base de donn&eacute;es</td><td>Airtable</td></tr>
+    <tr><td>Hosting</td><td>Netlify (CDN global)</td></tr>
+    <tr><td>APIs IA</td><td>Claude (Anthropic), HeyGen, ElevenLabs</td></tr>
+    <tr><td>Scraping</td><td>France Travail API, Adzuna API, Clearbit API</td></tr>
+    <tr><td>G&eacute;n&eacute;ration vid&eacute;o</td><td>Puppeteer, ffmpeg, Chrome headless</td></tr>
+    <tr><td>Typographies</td><td>Google Fonts (Instrument Sans, Inter)</td></tr>
+</table>
+
+<h2>2.3 Arborescence du projet</h2>
+<pre>bojob/
+├── index.html                    &mdash; Page d'accueil + page prospect personnalis&eacute;e
+├── integrations.html             &mdash; Page des int&eacute;grations (14+ outils)
+├── cockpit.html                  &mdash; Tableau de bord interne (pipeline)
+├── agents/                       &mdash; 9 pages d&eacute;tail agents
+│   ├── tom.html                  &mdash; T&eacute;l&eacute;phonie &amp; Relation Client
+│   ├── john.html                 &mdash; Marketing &amp; R&eacute;seaux Sociaux
+│   ├── lou.html                  &mdash; SEO &amp; R&eacute;daction Blog
+│   ├── charly.html               &mdash; Assistant G&eacute;n&eacute;ral (WhatsApp)
+│   ├── elio.html                 &mdash; Commercial &amp; Prospection LinkedIn
+│   ├── manue.html                &mdash; Comptabilit&eacute; &amp; Finances
+│   ├── julia.html                &mdash; Juridique &amp; Conformit&eacute;
+│   ├── rony.html                 &mdash; Recrutement &amp; RH
+│   └── mickael.html              &mdash; Service Client (Chatbot)
+├── demo/                         &mdash; Pages de d&eacute;monstration livrables
+│   ├── instagram/index.html      &mdash; Profil Instagram g&eacute;n&eacute;r&eacute;
+│   ├── linkedin/index.html       &mdash; Page LinkedIn g&eacute;n&eacute;r&eacute;e
+│   ├── seo/index.html            &mdash; Article SEO g&eacute;n&eacute;r&eacute;
+│   └── chatbot/index.html        &mdash; Chatbot int&eacute;gr&eacute;
+├── css/
+│   ├── style.css                 &mdash; Th&egrave;me principal (2 249 lignes)
+│   ├── agents.css                &mdash; Styles agents (1 643 lignes)
+│   └── integrations.css          &mdash; Styles int&eacute;grations
+├── js/
+│   └── app.js                    &mdash; Logique m&eacute;tier (1 261 lignes)
+├── scripts/
+│   └── generate-heygen-video.py  &mdash; G&eacute;n&eacute;ration vid&eacute;os HeyGen
+└── assets/                       &mdash; M&eacute;dias (60 MB)
+    ├── avatars/                  &mdash; 10 photos agents
+    └── *.mp4                     &mdash; Vid&eacute;os (HeyGen, scroll, slides)</pre>
+
+
+<!-- SECTION 3 -->
+<h1 id="s3">3. Sp&eacute;cifications fonctionnelles</h1>
+
+<h2>3.1 Parcours prospect &mdash; Flux principal</h2>
+
+<h3>&Eacute;tape 1 &mdash; Scraping automatique</h3>
+<p>Toutes les 12 heures, le workflow n8n scrape les offres d&rsquo;emploi sur <strong>France Travail</strong> et <strong>Adzuna</strong> correspondant aux profils : assistant administratif, secr&eacute;taire comptable, assistant juridique, assistant commercial.</p>
+
+<h3>&Eacute;tape 2 &mdash; Enrichissement IA</h3>
+<ul>
+    <li>Extraction du nom d&rsquo;entreprise, poste, salaire, localisation</li>
+    <li>Recherche du site web via <strong>Clearbit</strong></li>
+    <li>Scraping du site web du prospect (Puppeteer headless)</li>
+    <li>Analyse <strong>Claude IA</strong> : identification des t&acirc;ches automatisables, estimation des &eacute;conomies, score d&rsquo;automatisabilit&eacute;</li>
+    <li>Sauvegarde dans Airtable avec statut &laquo;&nbsp;new&nbsp;&raquo;</li>
+    <li>Notification Telegram</li>
+</ul>
+
+<h3>&Eacute;tape 3 &mdash; G&eacute;n&eacute;ration de contenus</h3>
+<p>Pour chaque prospect qualifi&eacute; :</p>
+<ul>
+    <li>Vid&eacute;o d&rsquo;analyse du site web (scroll annot&eacute;e avec callouts IA)</li>
+    <li>Vid&eacute;o slides personnalis&eacute;e (pr&eacute;sentation t&acirc;ches automatisables)</li>
+    <li>Vid&eacute;o avatar HeyGen avec voix du fondateur (ElevenLabs)</li>
+    <li>Page Instagram mockup personnalis&eacute;e</li>
+    <li>Page LinkedIn mockup personnalis&eacute;e</li>
+    <li>Article SEO personnalis&eacute;</li>
+    <li>Chatbot contextuel configur&eacute;</li>
+</ul>
+
+<h3>&Eacute;tape 4 &mdash; Page prospect personnalis&eacute;e</h3>
+<p>URL unique : <code>bojob.netlify.app/?p={prospectId}</code></p>
+<p>La page se personnalise dynamiquement avec le nom de l&rsquo;entreprise, la vid&eacute;o avatar, l&rsquo;analyse du poste, le mapping t&acirc;ches/agents, le calcul ROI, et les 4 livrables pr&eacute;-g&eacute;n&eacute;r&eacute;s.</p>
+
+<h3>&Eacute;tape 5 &mdash; Suivi et conversion</h3>
+<p>Le cockpit interne permet de suivre le statut de chaque prospect dans le pipeline : <strong>Nouveau &rarr; Email envoy&eacute; &rarr; Page vue &rarr; R&eacute;ponse &rarr; RDV pris &rarr; Client</strong>.</p>
+
+
+<!-- SECTION 4 -->
+<h1 id="s4">4. Mod&egrave;le de donn&eacute;es</h1>
+
+<h2>4.1 Table Airtable &mdash; Prospects</h2>
+<table>
+    <tr><th>Champ</th><th>Type</th><th>Description</th></tr>
+    <tr><td><code>prospectId</code></td><td>String</td><td>Identifiant unique (slug : nom-entreprise-ville)</td></tr>
+    <tr><td><code>company</code></td><td>String</td><td>Nom de l&rsquo;entreprise</td></tr>
+    <tr><td><code>jobTitle</code></td><td>String</td><td>Intitul&eacute; du poste recherch&eacute;</td></tr>
+    <tr><td><code>salary</code></td><td>String</td><td>Salaire de l&rsquo;offre (format libre)</td></tr>
+    <tr><td><code>websiteUrl</code></td><td>String</td><td>URL du site web</td></tr>
+    <tr><td><code>status</code></td><td>Enum</td><td>new, sent, viewed, replied, rdv, client</td></tr>
+    <tr><td><code>contactEmail</code></td><td>String</td><td>Email de contact identifi&eacute;</td></tr>
+    <tr><td><code>lastActivity</code></td><td>DateTime</td><td>Date du dernier &eacute;v&eacute;nement</td></tr>
+    <tr><td><code>automatablePct</code></td><td>Number</td><td>Pourcentage de t&acirc;ches automatisables (0-100)</td></tr>
+    <tr><td><code>analysisJson</code></td><td>JSON</td><td>R&eacute;sultat complet de l&rsquo;analyse Claude</td></tr>
+    <tr><td><code>viewCount</code></td><td>Number</td><td>Nombre de vues de la page prospect</td></tr>
+</table>
+
+<h2>4.2 Structure analysisJson</h2>
+<pre>{
+  "automations": [
+    {
+      "task": "Suivi et alertes dossiers greffe / Infogreffe",
+      "saving": "8-10 heures/semaine",
+      "tool": "API Infogreffe + n8n",
+      "agent": "Julia"
+    }
+  ],
+  "totalSavingHours": "21-27",
+  "totalSavingEuros": "33 000",
+  "automatablePct": 78,
+  "websiteAnalysis": {
+    "opportunities": ["Formulaire contact non automatis&eacute;", "FAQ absente"],
+    "score": 35
+  }
+}</pre>
+
+
+<!-- SECTION 5 -->
+<h1 id="s5">5. APIs et int&eacute;grations</h1>
+
+<h2>5.1 n8n &mdash; Orchestration (5 webhooks)</h2>
+<table>
+    <tr><th>Webhook</th><th>M&eacute;thode</th><th>Fonction</th></tr>
+    <tr><td><code>/webhook/prospect-data?id={id}</code></td><td>GET</td><td>R&eacute;cup&egrave;re les donn&eacute;es d&eacute;taill&eacute;es d&rsquo;un prospect</td></tr>
+    <tr><td><code>/webhook/bojob-demo-request</code></td><td>POST</td><td>Enregistre une demande de d&eacute;mo</td></tr>
+    <tr><td><code>/webhook/ia-assistant-chat</code></td><td>POST</td><td>Chat IA conversationnel</td></tr>
+    <tr><td><code>/webhook/ia-assistant-demo</code></td><td>POST</td><td>G&eacute;n&egrave;re un livrable IA en temps r&eacute;el</td></tr>
+    <tr><td>Cron (12h)</td><td>&mdash;</td><td>Scraping + enrichissement automatique</td></tr>
+</table>
+
+<h2>5.2 HeyGen &mdash; G&eacute;n&eacute;ration vid&eacute;os avatar</h2>
+<table>
+    <tr><th>Param&egrave;tre</th><th>Valeur</th></tr>
+    <tr><td>Endpoint</td><td><code>POST https://api.heygen.com/v2/video/generate</code></td></tr>
+    <tr><td>Avatar principal</td><td>Joph-smith (<code>5bdaecea</code>) &mdash; 11 looks</td></tr>
+    <tr><td>Voix</td><td>JophV0 via ElevenLabs (audio inject&eacute;)</td></tr>
+    <tr><td>R&eacute;solution</td><td>1280&times;720</td></tr>
+    <tr><td>Dur&eacute;e moyenne</td><td>48 secondes</td></tr>
+</table>
+
+<h2>5.3 ElevenLabs &mdash; Synth&egrave;se vocale</h2>
+<table>
+    <tr><th>Param&egrave;tre</th><th>Valeur</th></tr>
+    <tr><td>Endpoint</td><td><code>POST /v1/text-to-speech/{voice_id}</code></td></tr>
+    <tr><td>Voice ID</td><td><code>nbkkjuiP3UIsOzP6BhVX</code> (JophV0)</td></tr>
+    <tr><td>Mod&egrave;le</td><td>eleven_multilingual_v2</td></tr>
+    <tr><td>Stability / Similarity</td><td>0.5 / 0.75</td></tr>
+</table>
+
+<h2>5.4 Claude API (Anthropic)</h2>
+<p>Mod&egrave;le : <code>claude-sonnet-4-20250514</code></p>
+<ul>
+    <li>Analyse des offres d&rsquo;emploi (identification t&acirc;ches automatisables)</li>
+    <li>Analyse des sites web (opportunit&eacute;s d&rsquo;automatisation)</li>
+    <li>G&eacute;n&eacute;ration de livrables (documents, articles, r&eacute;ponses chat)</li>
+    <li>R&eacute;daction d&rsquo;emails de prospection personnalis&eacute;s</li>
+</ul>
+
+<h2>5.5 Int&eacute;grations affich&eacute;es (14 outils)</h2>
+<table>
+    <tr><th>Cat&eacute;gorie</th><th>Outils</th></tr>
+    <tr><td>Communication</td><td>Gmail, Outlook, Slack, WhatsApp</td></tr>
+    <tr><td>CRM</td><td>HubSpot, LinkedIn</td></tr>
+    <tr><td>R&eacute;seaux sociaux</td><td>Instagram, Facebook, WordPress</td></tr>
+    <tr><td>Productivit&eacute;</td><td>Notion, Google Calendar, Stripe</td></tr>
+    <tr><td>Administration</td><td>Infogreffe, Guichet Unique</td></tr>
+</table>
+
+
+<!-- SECTION 6 -->
+<h1 id="s6">6. Agents IA &mdash; Catalogue complet</h1>
+
+<div class="agent-spec">
+    <div class="agent-spec__header">
+        <div class="agent-spec__color" style="background:#8b5cf6;"></div>
+        <div><div class="agent-spec__name">Tom &mdash; T&eacute;l&eacute;phonie &amp; Relation Client</div><div class="agent-spec__role">R&eacute;ception d&rsquo;appels 24/7, qualification, transfert</div></div>
+    </div>
+    <p><strong>Process :</strong> Appel entrant &rarr; Tom d&eacute;croche &rarr; Qualification &rarr; Transfert ou message</p>
+    <p><strong>Mockup :</strong> Journal d&rsquo;appels avec statuts (Qualifi&eacute;, RDV pris, Message transmis) + transcription en direct</p>
+    <p><strong>Capacit&eacute; :</strong> jusqu&rsquo;&agrave; 10&nbsp;000 appels simultan&eacute;s, 140 langues</p>
+</div>
+
+<div class="agent-spec">
+    <div class="agent-spec__header">
+        <div class="agent-spec__color" style="background:#3b82f6;"></div>
+        <div><div class="agent-spec__name">John &mdash; Marketing &amp; R&eacute;seaux Sociaux</div><div class="agent-spec__role">Cr&eacute;ation de contenus, publication, analytics</div></div>
+    </div>
+    <p><strong>Process :</strong> Brief client &rarr; Analyse de marque &rarr; G&eacute;n&eacute;ration contenu &rarr; Publication &rarr; Analytics</p>
+    <p><strong>Mockup :</strong> Dashboard social avec post LinkedIn, calendrier &eacute;ditorial, stats engagement</p>
+    <p><strong>Livrables :</strong> Page Instagram + Page LinkedIn pr&eacute;-g&eacute;n&eacute;r&eacute;es pour chaque prospect</p>
+</div>
+
+<div class="agent-spec">
+    <div class="agent-spec__header">
+        <div class="agent-spec__color" style="background:#10b981;"></div>
+        <div><div class="agent-spec__name">Lou &mdash; SEO &amp; R&eacute;daction Blog</div><div class="agent-spec__role">Articles optimis&eacute;s, audit SEO, publication WordPress</div></div>
+    </div>
+    <p><strong>Process :</strong> Analyse mots-cl&eacute;s &rarr; R&eacute;daction article &rarr; Optimisation SEO &rarr; Publication</p>
+    <p><strong>Mockup :</strong> Article blog avec score SEO 92/100, tableau mots-cl&eacute;s, barre de progression lecture</p>
+    <p><strong>Capacit&eacute; :</strong> jusqu&rsquo;&agrave; 300 articles/mois</p>
+</div>
+
+<div class="agent-spec">
+    <div class="agent-spec__header">
+        <div class="agent-spec__color" style="background:#f59e0b;"></div>
+        <div><div class="agent-spec__name">Charly &mdash; Assistant G&eacute;n&eacute;ral (WhatsApp)</div><div class="agent-spec__role">Pilotage via WhatsApp, emails, agenda, rappels</div></div>
+    </div>
+    <p><strong>Process :</strong> Message WhatsApp &rarr; Charly comprend &rarr; Ex&eacute;cute l&rsquo;action &rarr; Confirme</p>
+    <p><strong>Mockup :</strong> Conversation WhatsApp avec ex&eacute;cution de t&acirc;ches en direct (email envoy&eacute;, Meet cr&eacute;&eacute;)</p>
+</div>
+
+<div class="agent-spec">
+    <div class="agent-spec__header">
+        <div class="agent-spec__color" style="background:#ef4444;"></div>
+        <div><div class="agent-spec__name">Elio &mdash; Commercial &amp; Prospection LinkedIn</div><div class="agent-spec__role">Prospection automatis&eacute;e, messages personnalis&eacute;s, CRM</div></div>
+    </div>
+    <p><strong>Process :</strong> D&eacute;finir cible &rarr; Scraping LinkedIn &rarr; Message personnalis&eacute; &rarr; Suivi relances &rarr; CRM</p>
+    <p><strong>Mockup :</strong> Pipeline Kanban CRM (Prospects &rarr; Contact&eacute;s &rarr; Int&eacute;ress&eacute;s &rarr; RDV &rarr; Client)</p>
+</div>
+
+<div class="agent-spec">
+    <div class="agent-spec__header">
+        <div class="agent-spec__color" style="background:#06b6d4;"></div>
+        <div><div class="agent-spec__name">Manue &mdash; Comptabilit&eacute; &amp; Finances</div><div class="agent-spec__role">Saisie comptable, rapprochements, TVA, factures</div></div>
+    </div>
+    <p><strong>Process :</strong> Relev&eacute; bancaire &rarr; OCR/Extraction &rarr; Classification &rarr; &Eacute;criture comptable &rarr; Validation</p>
+    <p><strong>Mockup :</strong> Journal comptable avec 8 &eacute;critures (comptes 411, 512, 613, 641), statut 0 erreur</p>
+</div>
+
+<div class="agent-spec">
+    <div class="agent-spec__header">
+        <div class="agent-spec__color" style="background:#8b5cf6;"></div>
+        <div><div class="agent-spec__name">Julia &mdash; Juridique &amp; Conformit&eacute;</div><div class="agent-spec__role">Contrats, conformit&eacute; RGPD, actes juridiques</div></div>
+    </div>
+    <p><strong>Process :</strong> Besoin identifi&eacute; &rarr; Analyse contexte &rarr; R&eacute;daction document &rarr; V&eacute;rification &rarr; Livraison</p>
+    <p><strong>Mockup :</strong> PV d&rsquo;Assembl&eacute;e G&eacute;n&eacute;rale Ordinaire complet avec articles et signatures</p>
+</div>
+
+<div class="agent-spec">
+    <div class="agent-spec__header">
+        <div class="agent-spec__color" style="background:#f97316;"></div>
+        <div><div class="agent-spec__name">Rony &mdash; Recrutement &amp; RH</div><div class="agent-spec__role">Publication offres, tri CV, planification entretiens</div></div>
+    </div>
+    <p><strong>Process :</strong> Besoin RH &rarr; R&eacute;daction offre &rarr; Publication multicanal &rarr; Tri CV &rarr; Planification entretiens</p>
+    <p><strong>Mockup :</strong> Dashboard recrutement (142 candidatures, 23 pr&eacute;-qualifi&eacute;s, 8 entretiens planifi&eacute;s)</p>
+</div>
+
+<div class="agent-spec">
+    <div class="agent-spec__header">
+        <div class="agent-spec__color" style="background:#ec4899;"></div>
+        <div><div class="agent-spec__name">Micka&euml;l &mdash; Service Client (Chatbot)</div><div class="agent-spec__role">Chatbot IA, FAQ automatique, support 24/7</div></div>
+    </div>
+    <p><strong>Process :</strong> Question client &rarr; Micka&euml;l analyse &rarr; Recherche base connaissances &rarr; R&eacute;ponse &rarr; Escalade si besoin</p>
+    <p><strong>Mockup :</strong> Widget chat avec conversation r&eacute;aliste et satisfaction 5 &eacute;toiles</p>
+    <p><strong>Livrable :</strong> Chatbot int&eacute;gr&eacute; pr&eacute;-configur&eacute; pour chaque prospect</p>
+</div>
+
+
+<!-- SECTION 7 -->
+<h1 id="s7">7. Syst&egrave;me de prospection automatis&eacute;e</h1>
+
+<h2>7.1 Pipeline de scraping</h2>
+<table>
+    <tr><th>Source</th><th>Mots-cl&eacute;s</th><th>Fr&eacute;quence</th></tr>
+    <tr><td>France Travail API</td><td>assistant administratif, secr&eacute;taire comptable, assistant juridique, assistant commercial</td><td>Toutes les 12h</td></tr>
+    <tr><td>Adzuna API</td><td>Idem</td><td>Toutes les 12h</td></tr>
+</table>
+
+<h2>7.2 G&eacute;n&eacute;ration vid&eacute;os</h2>
+<table>
+    <tr><th>Type</th><th>Outil</th><th>Dur&eacute;e</th><th>D&eacute;tail</th></tr>
+    <tr><td>Scroll annot&eacute;e</td><td>Puppeteer + Claude Vision + ffmpeg</td><td>~24s</td><td>5 screenshots annot&eacute;s avec callouts IA</td></tr>
+    <tr><td>Slides personnalis&eacute;s</td><td>Puppeteer + TTS Google</td><td>30s</td><td>Template HTML anim&eacute;, 300 frames 10fps</td></tr>
+    <tr><td>Avatar HeyGen</td><td>HeyGen API + ElevenLabs</td><td>~48s</td><td>Avatar Joph-smith avec voix JophV0</td></tr>
+</table>
+
+<h2>7.3 Prospects actuels</h2>
+<p><strong>20 prospects qualifi&eacute;s</strong> dans Airtable. Prospect pilote : AVEX Avocats Associ&eacute;s (Montpellier) avec livrables complets (Instagram, LinkedIn, SEO, Chatbot, vid&eacute;o HeyGen).</p>
+
+
+<!-- SECTION 8 -->
+<h1 id="s8">8. G&eacute;n&eacute;ration de contenus personnalis&eacute;s</h1>
+
+<table>
+    <tr><th>Livrable</th><th>Agent</th><th>Contenu g&eacute;n&eacute;r&eacute;</th><th>Design</th></tr>
+    <tr><td><strong>Page Instagram</strong></td><td>John</td><td>Profil complet, 12 posts th&eacute;matiques, stories highlights, m&eacute;triques</td><td>Dark premium, glassmorphisme, animations scroll</td></tr>
+    <tr><td><strong>Page LinkedIn</strong></td><td>John</td><td>Banni&egrave;re, infos entreprise, 5 posts, section &eacute;quipe</td><td>LinkedIn dark mode premium, particles anim&eacute;es</td></tr>
+    <tr><td><strong>Article SEO</strong></td><td>Lou</td><td>Article 2000+ mots, structure H1-H3, score SEO, mots-cl&eacute;s</td><td>Typographie premium, barre progression, TOC interactive</td></tr>
+    <tr><td><strong>Chatbot</strong></td><td>Micka&euml;l</td><td>R&eacute;ponses contextualis&eacute;es, 5 domaines, prise RDV, tarifs</td><td>Split layout, animations spring, glassmorphisme</td></tr>
+</table>
+
+
+<!-- SECTION 9 -->
+<h1 id="s9">9. Pages et interfaces</h1>
+
+<h2>9.1 Page prospect (?p=)</h2>
+<p>12 sections dynamiques : Hero &rarr; Analyse offre &rarr; Analyse site &rarr; &Eacute;quipe IA &rarr; Tous les agents &rarr; Livrables &rarr; ROI &rarr; Int&eacute;grations &rarr; Tarifs &rarr; FAQ &rarr; CTA &rarr; Footer</p>
+
+<h2>9.2 Pages agents</h2>
+<p>Structure commune : Hero avatar &rarr; Process diagram (5 &eacute;tapes anim&eacute;es) &rarr; Mockup r&eacute;sultat &rarr; Features accordion &rarr; 3 &eacute;tapes impl&eacute;mentation &rarr; CTA &rarr; Autres agents &rarr; Footer</p>
+
+<h2>9.3 Cockpit interne</h2>
+<p>Topbar &rarr; Sidebar filtres &rarr; 5 cartes statistiques &rarr; Vue tableau/Kanban &rarr; Recherche &rarr; Donn&eacute;es Airtable live</p>
+
+
+<!-- SECTION 10 -->
+<h1 id="s10">10. Infrastructure et d&eacute;ploiement</h1>
+
+<table>
+    <tr><th>Composant</th><th>Plateforme</th><th>URL</th></tr>
+    <tr><td>Site web</td><td>Netlify (CDN)</td><td>bojob.netlify.app</td></tr>
+    <tr><td>Workflows n8n</td><td>VPS DigitalOcean</td><td>n8n.academiecomptable.com</td></tr>
+    <tr><td>G&eacute;n&eacute;ration vid&eacute;o</td><td>M&ecirc;me VPS</td><td>46.101.192.218</td></tr>
+    <tr><td>Base de donn&eacute;es</td><td>Airtable (cloud)</td><td>airtable.com</td></tr>
+</table>
+
+
+<!-- SECTION 11 -->
+<h1 id="s11">11. S&eacute;curit&eacute;</h1>
+
+<div class="callout callout--warning">
+    <strong>Points d&rsquo;attention :</strong>
+    <ul>
+        <li>Cl&eacute;s API expos&eacute;es dans le code client (cockpit.html, app.js)</li>
+        <li>Webhooks n8n publics (sans authentification)</li>
+        <li>Pas de syst&egrave;me d&rsquo;authentification utilisateur</li>
+    </ul>
+</div>
+
+<h2>Recommandations</h2>
+<ul>
+    <li><strong>Court terme :</strong> migrer les cl&eacute;s API vers des variables d&rsquo;environnement Netlify, prot&eacute;ger les webhooks avec tokens</li>
+    <li><strong>Moyen terme :</strong> backend proxy Node.js, authentification JWT, HTTPS sur n8n</li>
+    <li><strong>Long terme :</strong> conformit&eacute; RGPD, politique de r&eacute;tention, audit de s&eacute;curit&eacute;</li>
+</ul>
+
+
+<!-- SECTION 12 -->
+<h1 id="s12">12. Roadmap</h1>
+
+<table>
+    <tr><th>Phase</th><th>P&eacute;riode</th><th>Objectif</th></tr>
+    <tr><td><strong>MVP Prospection</strong></td><td>Q2 2026</td><td>Valider le mod&egrave;le sur 20 prospects. KPI : 3 RDV pris.</td></tr>
+    <tr><td><strong>Automatisation compl&egrave;te</strong></td><td>Q3 2026</td><td>Envoi emails automatique, tracking, relances, int&eacute;gration Calendly.</td></tr>
+    <tr><td><strong>Plateforme SaaS</strong></td><td>Q4 2026</td><td>Dashboard client, agents fonctionnels, int&eacute;grations actives, Stripe.</td></tr>
+    <tr><td><strong>Scale</strong></td><td>2027</td><td>API publique, marketplace agents, expansion europ&eacute;enne.</td></tr>
+</table>
+
+<div style="text-align:center;margin:80px 0 40px;padding:40px;border-top:1px solid var(--border);">
+    <div style="font-size:1.5rem;font-weight:700;color:var(--white);margin-bottom:8px;">Bo<span style="color:var(--brand);">job</span></div>
+    <p style="font-size:0.85rem;">Document r&eacute;dig&eacute; le 9 avril 2026<br>
+    Auteur : Joph Smith &mdash; Fondateur<br>
+    Contact : mjophsmith@gmail.com &bull; 06 20 46 77 56</p>
+</div>
+
+</div>
+</body>
+</html>

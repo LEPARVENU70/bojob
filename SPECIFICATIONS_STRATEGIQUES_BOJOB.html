@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOJOB &mdash; Sp&eacute;cifications Strat&eacute;giques, Techniques et Fonctionnelles</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root{--bg:#0a0a0f;--card:#12121a;--border:rgba(255,255,255,0.08);--text:#b0adb0;--white:#f0eef0;--brand:#e8773a;--purple:#8b5cf6;--green:#22c55e;--blue:#3b82f6;--cyan:#06b6d4;--red:#ef4444;--yellow:#f59e0b;}
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);line-height:1.8;}
+        .page{max-width:920px;margin:0 auto;padding:60px 40px;}
+        .cover{text-align:center;padding:120px 40px;border-bottom:1px solid var(--border);margin-bottom:60px;position:relative;overflow:hidden;}
+        .cover::before{content:'';position:absolute;top:-100px;left:50%;transform:translateX(-50%);width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(232,119,58,0.08) 0%,transparent 70%);pointer-events:none;}
+        .cover__logo{font-size:3.5rem;font-weight:700;color:var(--white);letter-spacing:-0.02em;position:relative;}
+        .cover__logo span{color:var(--brand);}
+        .cover__title{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--white);margin:20px 0 8px;}
+        .cover__subtitle{font-size:1rem;color:var(--text);max-width:600px;margin:0 auto 20px;}
+        .cover__version{font-size:0.85rem;color:var(--text);}
+        .cover__badge{display:inline-block;padding:6px 20px;border-radius:100px;border:1px solid var(--brand);color:var(--brand);font-size:0.8rem;font-weight:600;margin-top:16px;}
+        .toc{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px 40px;margin-bottom:60px;}
+        .toc h2{font-size:1rem;color:var(--white);margin-bottom:16px;text-transform:uppercase;letter-spacing:0.06em;font-weight:600;}
+        .toc ol{padding-left:20px;columns:2;column-gap:40px;}
+        .toc li{margin-bottom:6px;break-inside:avoid;}
+        .toc a{color:var(--brand);text-decoration:none;font-weight:500;font-size:0.9rem;}
+        .toc a:hover{text-decoration:underline;}
+        h1{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--white);margin:80px 0 12px;padding-bottom:12px;border-bottom:2px solid var(--brand);}
+        h2{font-size:1.25rem;color:var(--white);margin:36px 0 12px;font-weight:600;}
+        h3{font-size:1rem;color:var(--brand);margin:24px 0 8px;font-weight:600;}
+        p{margin-bottom:14px;}
+        ul,ol{padding-left:24px;margin-bottom:16px;}
+        li{margin-bottom:5px;}
+        li strong{color:var(--white);}
+        table{width:100%;border-collapse:collapse;margin:16px 0 24px;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--border);}
+        th{text-align:left;padding:12px 16px;background:rgba(255,255,255,0.03);color:var(--white);font-size:0.78rem;text-transform:uppercase;letter-spacing:0.04em;font-weight:600;border-bottom:1px solid var(--border);}
+        td{padding:10px 16px;font-size:0.86rem;border-bottom:1px solid rgba(255,255,255,0.04);}
+        tr:hover td{background:rgba(255,255,255,0.02);}
+        pre{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;overflow-x:auto;font-size:0.8rem;line-height:1.6;margin:16px 0 24px;color:var(--text);}
+        code{font-family:'JetBrains Mono','Fira Code',monospace;font-size:0.85em;background:rgba(255,255,255,0.06);padding:2px 6px;border-radius:4px;color:var(--brand);}
+        .callout{background:rgba(232,119,58,0.08);border:1px solid rgba(232,119,58,0.2);border-left:4px solid var(--brand);border-radius:8px;padding:16px 20px;margin:20px 0;}
+        .callout--info{background:rgba(59,130,246,0.08);border-color:rgba(59,130,246,0.2);border-left-color:var(--blue);}
+        .callout--success{background:rgba(34,197,94,0.08);border-color:rgba(34,197,94,0.2);border-left-color:var(--green);}
+        .callout--warning{background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.2);border-left-color:var(--red);}
+        .callout strong{color:var(--white);}
+        .flow{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;margin:24px 0;text-align:center;}
+        .flow__step{display:inline-block;padding:12px 24px;border-radius:10px;font-size:0.85rem;font-weight:600;color:var(--white);margin:4px;border:1px solid var(--border);}
+        .flow__step--brand{border-color:var(--brand);color:var(--brand);background:rgba(232,119,58,0.08);}
+        .flow__step--purple{border-color:var(--purple);color:var(--purple);background:rgba(139,92,246,0.08);}
+        .flow__step--green{border-color:var(--green);color:var(--green);background:rgba(34,197,94,0.08);}
+        .flow__step--blue{border-color:var(--blue);color:var(--blue);background:rgba(59,130,246,0.08);}
+        .flow__step--cyan{border-color:var(--cyan);color:var(--cyan);background:rgba(6,182,212,0.08);}
+        .flow__step--yellow{border-color:var(--yellow);color:var(--yellow);background:rgba(245,158,11,0.08);}
+        .flow__step--red{border-color:var(--red);color:var(--red);background:rgba(239,68,68,0.08);}
+        .flow__arrow{display:inline-block;color:var(--text);margin:0 4px;font-size:1.1rem;}
+        .flow__break{display:block;margin:8px 0;}
+        .arch-box{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;margin:24px 0;}
+        .arch-row{display:flex;gap:12px;justify-content:center;margin:10px 0;flex-wrap:wrap;}
+        .arch-item{background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:8px;padding:10px 18px;font-size:0.8rem;font-weight:600;color:var(--white);text-align:center;}
+        .arch-label{font-size:0.7rem;color:var(--text);text-align:center;text-transform:uppercase;letter-spacing:0.06em;margin:12px 0 6px;}
+        .arch-arrow{font-size:1.2rem;color:var(--text);text-align:center;margin:4px 0;}
+        .agent-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin:16px 0;}
+        .agent-card__head{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+        .agent-card__dot{width:10px;height:10px;border-radius:50%;}
+        .agent-card__name{font-size:1.1rem;font-weight:700;color:var(--white);}
+        .agent-card__role{font-size:0.82rem;color:var(--text);}
+        .saas-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;margin:16px 0;border-left:4px solid var(--brand);}
+        .saas-card h3{margin-top:0;}
+        .phase{display:flex;align-items:flex-start;gap:16px;margin:16px 0;padding:16px;background:var(--card);border:1px solid var(--border);border-radius:12px;}
+        .phase__num{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;flex-shrink:0;}
+        .phase__content h3{margin-top:0;margin-bottom:4px;}
+        @media print{body{background:#fff;color:#333;}.page{max-width:100%;}h1{color:#000;border-color:var(--brand);}h2,h3{color:#000;}table{border:1px solid #ccc;}th{background:#f5f5f5;color:#000;}pre{background:#f8f8f8;border-color:#ddd;}}
+        html{scroll-behavior:smooth;}
+        ::-webkit-scrollbar{width:6px;}
+        ::-webkit-scrollbar-track{background:var(--bg);}
+        ::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:3px;}
+    </style>
+</head>
+<body>
+
+<div class="cover">
+    <div class="cover__logo">Bo<span>job</span></div>
+    <div class="cover__title">Sp&eacute;cifications Strat&eacute;giques, Techniques et Fonctionnelles</div>
+    <div class="cover__subtitle">Orchestrer les flux financiers des entreprises via un syst&egrave;me int&eacute;gr&eacute; combinant automatisation des op&eacute;rations et intelligence artificielle</div>
+    <div class="cover__version">Version 2.0 &mdash; 9 avril 2026</div>
+    <div class="cover__badge">Document confidentiel &mdash; Usage interne</div>
+</div>
+
+<div class="page">
+
+<!-- TOC -->
+<div class="toc">
+    <h2>Table des mati&egrave;res</h2>
+    <ol>
+        <li><a href="#s1">Vision strat&eacute;gique</a></li>
+        <li><a href="#s2">Cha&icirc;ne de valeur</a></li>
+        <li><a href="#s3">Portfolio SaaS</a></li>
+        <li><a href="#s4">Agents IA &mdash; Catalogue</a></li>
+        <li><a href="#s5">Architecture technique</a></li>
+        <li><a href="#s6">Mod&egrave;le de donn&eacute;es</a></li>
+        <li><a href="#s7">APIs et int&eacute;grations</a></li>
+        <li><a href="#s8">Syst&egrave;me de prospection</a></li>
+        <li><a href="#s9">Contenus personnalis&eacute;s</a></li>
+        <li><a href="#s10">Strat&eacute;gie Wero / BPCE</a></li>
+        <li><a href="#s11">Convergence BoPay</a></li>
+        <li><a href="#s12">Infrastructure</a></li>
+        <li><a href="#s13">S&eacute;curit&eacute;</a></li>
+        <li><a href="#s14">Roadmap 10 ans</a></li>
+    </ol>
+</div>
+
+
+<!-- ==================== SECTION 1 ==================== -->
+<h1 id="s1">1. Vision strat&eacute;gique</h1>
+
+<h2>1.1 Mission</h2>
+<div class="callout callout--info">
+    <strong>Orchestrer les flux financiers des entreprises via un syst&egrave;me int&eacute;gr&eacute; qui automatise les t&acirc;ches &agrave; fort impact et les postes administratifs, afin de capter l&rsquo;ensemble de la cha&icirc;ne de valeur financi&egrave;re et devenir progressivement leur infrastructure bancaire.</strong>
+</div>
+
+<h2>1.2 Th&egrave;se fondamentale</h2>
+<p>Chaque entreprise g&eacute;n&egrave;re des flux financiers (acquisition &rarr; vente &rarr; facturation &rarr; encaissement &rarr; comptabilit&eacute;). Celui qui <strong>orchestre</strong> ces flux de bout en bout &mdash; pas seulement les observe &mdash; contr&ocirc;le la donn&eacute;e &eacute;conomique et peut devenir la couche bancaire native de l&rsquo;entreprise.</p>
+
+<p><strong>Orchestrer</strong> signifie : coordonner, d&eacute;clencher, automatiser et faire circuler les flux. C&rsquo;est sup&eacute;rieur &agrave; &laquo;&nbsp;capter&nbsp;&raquo; (passif), &laquo;&nbsp;contr&ocirc;ler&nbsp;&raquo; (rigide) ou &laquo;&nbsp;ma&icirc;triser&nbsp;&raquo; (vague).</p>
+
+<h2>1.3 Positionnement</h2>
+<table>
+    <tr><th>Axe</th><th>Positionnement Bojob</th></tr>
+    <tr><td><strong>Ce que nous sommes</strong></td><td>Un syst&egrave;me d&rsquo;exploitation de l&rsquo;entreprise (Business OS) avec IA interne</td></tr>
+    <tr><td><strong>Ce que nous ne sommes pas</strong></td><td>Un outil d&rsquo;analyse, un dashboard, un concurrent de Hootsuite</td></tr>
+    <tr><td><strong>Segment cible</strong></td><td>Freelances, PME, agences, cabinets (1-50 salari&eacute;s)</td></tr>
+    <tr><td><strong>Diff&eacute;renciation</strong></td><td>Syst&egrave;me int&eacute;gr&eacute; install&eacute; chez le client (serveur + IA interne)</td></tr>
+    <tr><td><strong>Endgame</strong></td><td>&Eacute;tablissement financier / banque</td></tr>
+</table>
+
+<h2>1.4 R&egrave;gle d&rsquo;or strat&eacute;gique</h2>
+<div class="callout callout--warning">
+    <strong>Si un SaaS ne touche pas l&rsquo;argent ou la donn&eacute;e financi&egrave;re &rarr; il est abandonn&eacute;.</strong><br>
+    Chaque brique doit produire ou utiliser des flux financiers. Sinon, elle ne converge pas vers l&rsquo;objectif banque.
+</div>
+
+
+<!-- ==================== SECTION 2 ==================== -->
+<h1 id="s2">2. Cha&icirc;ne de valeur compl&egrave;te</h1>
+
+<h2>2.1 Flux principal</h2>
+
+<div class="flow">
+    <span class="flow__step flow__step--brand">1. ATTIRER</span>
+    <span class="flow__arrow">&rarr;</span>
+    <span class="flow__step flow__step--yellow">2. CONVERTIR</span>
+    <span class="flow__arrow">&rarr;</span>
+    <span class="flow__step flow__step--red">3. FACTURER</span>
+    <span class="flow__arrow">&rarr;</span>
+    <span class="flow__step flow__step--green">4. ENCAISSER</span>
+    <span class="flow__break"></span>
+    <span class="flow__step flow__step--blue">5. CONTR&Ocirc;LER</span>
+    <span class="flow__arrow">&rarr;</span>
+    <span class="flow__step flow__step--cyan">6. STRUCTURER</span>
+    <span class="flow__arrow">&rarr;</span>
+    <span class="flow__step flow__step--purple">7. COMPRENDRE</span>
+    <span class="flow__arrow">&rarr;</span>
+    <span class="flow__step" style="border-color:#fff;color:#fff;background:rgba(255,255,255,0.06);">8. BANQUE</span>
+</div>
+
+<h2>2.2 D&eacute;tail de chaque &eacute;tape</h2>
+
+<table>
+    <tr><th>#</th><th>&Eacute;tape</th><th>Fonction</th><th>Module Bojob</th></tr>
+    <tr><td style="color:var(--brand);font-weight:700;">1</td><td><strong>Attirer</strong></td><td>G&eacute;n&eacute;ration contenu IA, publication automatique, capture leads</td><td>John (Social), Elio (LinkedIn)</td></tr>
+    <tr><td style="color:var(--yellow);font-weight:700;">2</td><td><strong>Convertir</strong></td><td>Qualification leads, pipeline CRM, g&eacute;n&eacute;ration devis/offre</td><td>Elio (CRM), Charly (Assistant)</td></tr>
+    <tr><td style="color:var(--red);font-weight:700;">3</td><td><strong>Facturer</strong></td><td>Cr&eacute;ation facture auto, v&eacute;rification TVA/prix, envoi client</td><td>Manue (Compta), Module facturation</td></tr>
+    <tr><td style="color:var(--green);font-weight:700;">4</td><td><strong>Encaisser</strong></td><td>Paiement (CB/virement/Wero), relances auto, suivi cash</td><td>BoPay, Module paiement</td></tr>
+    <tr><td style="color:var(--blue);font-weight:700;">5</td><td><strong>Contr&ocirc;ler</strong></td><td>D&eacute;tection anomalies, rapprochement auto, audit transactions</td><td>Module contr&ocirc;le flux</td></tr>
+    <tr><td style="color:var(--cyan);font-weight:700;">6</td><td><strong>Structurer</strong></td><td>&Eacute;critures comptables auto, classement, TVA, bilan</td><td>Manue (Compta), Julia (Juridique)</td></tr>
+    <tr><td style="color:var(--purple);font-weight:700;">7</td><td><strong>Comprendre</strong></td><td>Dashboard cash temps r&eacute;el, pr&eacute;visions, analyse rentabilit&eacute;</td><td>Module pilotage IA</td></tr>
+    <tr><td style="color:var(--white);font-weight:700;">8</td><td><strong>Banque</strong></td><td>Compte pro, wallet, API paiements, financement</td><td>Infrastructure financi&egrave;re (long terme)</td></tr>
+</table>
+
+<h2>2.3 Les 3 couches strat&eacute;giques</h2>
+
+<div class="arch-box">
+    <div class="arch-label" style="color:var(--brand);">COUCHE 1 &mdash; FLUX (c&oelig;ur strat&eacute;gique)</div>
+    <div class="arch-row">
+        <div class="arch-item" style="border-color:var(--brand);color:var(--brand);">Facturation</div>
+        <div class="arch-item" style="border-color:var(--brand);color:var(--brand);">Encaissement</div>
+        <div class="arch-item" style="border-color:var(--brand);color:var(--brand);">Paiements fournisseurs</div>
+        <div class="arch-item" style="border-color:var(--brand);color:var(--brand);">Rapprochement</div>
+    </div>
+    <div class="arch-arrow">&darr;</div>
+    <div class="arch-label" style="color:var(--purple);">COUCHE 2 &mdash; D&Eacute;CISION (pilotage)</div>
+    <div class="arch-row">
+        <div class="arch-item" style="border-color:var(--purple);color:var(--purple);">Cash forecasting</div>
+        <div class="arch-item" style="border-color:var(--purple);color:var(--purple);">Analyse marge</div>
+        <div class="arch-item" style="border-color:var(--purple);color:var(--purple);">D&eacute;tection anomalies</div>
+        <div class="arch-item" style="border-color:var(--purple);color:var(--purple);">KPI temps r&eacute;el</div>
+    </div>
+    <div class="arch-arrow">&darr;</div>
+    <div class="arch-label" style="color:var(--green);">COUCHE 3 &mdash; CONFORMIT&Eacute; (compta / fiscalit&eacute;)</div>
+    <div class="arch-row">
+        <div class="arch-item" style="border-color:var(--green);color:var(--green);">Bilan</div>
+        <div class="arch-item" style="border-color:var(--green);color:var(--green);">TVA</div>
+        <div class="arch-item" style="border-color:var(--green);color:var(--green);">Liasses fiscales</div>
+        <div class="arch-item" style="border-color:var(--green);color:var(--green);">Audit trail</div>
+    </div>
+</div>
+
+<h2>2.4 Clients cibles</h2>
+<table>
+    <tr><th>Segment</th><th>Exemples</th><th>Probl&egrave;mes</th><th>Pourquoi eux</th></tr>
+    <tr><td><strong>Freelances / Ind&eacute;pendants</strong></td><td>Consultants, coachs, formateurs</td><td>Pas assez de clients, mauvaise facturation, suivi nul</td><td>D&eacute;cision rapide, pr&ecirc;ts &agrave; payer vite</td></tr>
+    <tr><td><strong>PME / Agences</strong></td><td>Agences marketing, cabinets conseil, ESN, cabinets comptables</td><td>D&eacute;sorganisation, perte de temps, erreurs facturation</td><td>Besoin r&eacute;el, budget, r&eacute;currence</td></tr>
+    <tr><td><strong>Scale-up / Startups</strong></td><td>SaaS, e-commerce, fintech</td><td>Croissance d&eacute;sorganis&eacute;e, flux complexes</td><td>Gros volume, forte valeur</td></tr>
+</table>
+
+
+<!-- ==================== SECTION 3 ==================== -->
+<h1 id="s3">3. Portfolio SaaS</h1>
+
+<div class="callout callout--info">
+    <strong>Principe :</strong> ces 5 SaaS ne sont pas 5 business s&eacute;par&eacute;s. C&rsquo;est <strong>un seul syst&egrave;me</strong> d&eacute;coup&eacute; en modules, partageant la m&ecirc;me base de donn&eacute;es financi&egrave;re.
+</div>
+
+<div class="saas-card">
+    <h3>SaaS #1 &mdash; Assistant Facturation Autonome</h3>
+    <p><strong>Probl&egrave;me :</strong> les entreprises oublient de facturer, font des erreurs, relancent &agrave; la main</p>
+    <p><strong>Solution :</strong> g&eacute;n&egrave;re la facture &rarr; v&eacute;rifie prix/TVA &rarr; envoie &rarr; relance &rarr; suit le paiement</p>
+    <p><strong>Valeur :</strong> remplace un gestionnaire de facturation</p>
+    <p><strong>Lien banque :</strong> entr&eacute;e directe de cash &rarr; flux financier</p>
+</div>
+
+<div class="saas-card">
+    <h3>SaaS #2 &mdash; Assistant Comptable IA</h3>
+    <p><strong>Probl&egrave;me :</strong> saisie comptable chronophage, erreurs humaines, classement chaotique</p>
+    <p><strong>Solution :</strong> lit les factures (PDF/email) &rarr; propose &eacute;criture comptable &rarr; classe &rarr; pr&eacute;pare TVA</p>
+    <p><strong>Valeur :</strong> remplace un assistant comptable junior</p>
+    <p><strong>Lien banque :</strong> structure les flux &rarr; base comptable</p>
+</div>
+
+<div class="saas-card">
+    <h3>SaaS #3 &mdash; Contr&ocirc;le Intelligent des Flux</h3>
+    <p><strong>Probl&egrave;me :</strong> erreurs invisibles, doublons, incoh&eacute;rences dans les transactions</p>
+    <p><strong>Solution :</strong> analyse transactions &rarr; d&eacute;tecte anomalies &rarr; alerte temps r&eacute;el &rarr; propose correction</p>
+    <p><strong>Valeur :</strong> &eacute;vite les pertes, contr&ocirc;le financier</p>
+    <p><strong>Lien banque :</strong> c&oelig;ur du syst&egrave;me bancaire</p>
+</div>
+
+<div class="saas-card">
+    <h3>SaaS #4 &mdash; Social Media &rarr; Clients Automatique</h3>
+    <p><strong>Probl&egrave;me :</strong> les entreprises postent sans r&eacute;sultat, aucun lien avec le CA</p>
+    <p><strong>Solution :</strong> g&eacute;n&egrave;re contenu &rarr; publie &rarr; capte leads &rarr; qualifie prospects &rarr; mesure le CA g&eacute;n&eacute;r&eacute;</p>
+    <p><strong>Valeur :</strong> remplace un social media manager junior</p>
+    <p><strong>Lien banque :</strong> origine du chiffre d&rsquo;affaires, entr&eacute;e de la cha&icirc;ne</p>
+</div>
+
+<div class="saas-card">
+    <h3>SaaS #5 &mdash; Cockpit Cash &amp; D&eacute;cision IA</h3>
+    <p><strong>Probl&egrave;me :</strong> dirigeants &agrave; l&rsquo;aveugle, d&eacute;cisions bas&eacute;es sur des donn&eacute;es en retard</p>
+    <p><strong>Solution :</strong> centralise donn&eacute;es &rarr; pr&eacute;dit cash &rarr; analyse rentabilit&eacute; &rarr; recommande actions</p>
+    <p><strong>Valeur :</strong> remplace une partie du r&ocirc;le DAF</p>
+    <p><strong>Lien banque :</strong> intelligence financi&egrave;re</p>
+</div>
+
+<h2>3.1 Embo&icirc;tement des modules</h2>
+<div class="flow">
+    <span class="flow__step flow__step--brand">Social (acquisition)</span>
+    <span class="flow__arrow">&darr;</span>
+    <span class="flow__break"></span>
+    <span class="flow__step flow__step--red">Facturation</span>
+    <span class="flow__arrow">&darr;</span>
+    <span class="flow__break"></span>
+    <span class="flow__step flow__step--green">Paiement / Flux</span>
+    <span class="flow__arrow">&darr;</span>
+    <span class="flow__break"></span>
+    <span class="flow__step flow__step--cyan">Comptabilit&eacute;</span>
+    <span class="flow__arrow">&darr;</span>
+    <span class="flow__break"></span>
+    <span class="flow__step flow__step--purple">Analyse / Cash</span>
+    <span class="flow__arrow">&darr;</span>
+    <span class="flow__break"></span>
+    <span class="flow__step" style="border-color:#fff;color:#fff;background:rgba(255,255,255,0.06);font-size:1rem;">BANQUE</span>
+</div>
+
+
+<!-- ==================== SECTION 4 ==================== -->
+<h1 id="s4">4. Agents IA &mdash; Catalogue</h1>
+
+<p>9 agents autonomes, chacun sp&eacute;cialis&eacute; sur un domaine m&eacute;tier, tous connect&eacute;s au syst&egrave;me central de flux financiers.</p>
+
+<table>
+    <tr><th>Agent</th><th>Domaine</th><th>T&acirc;che principale</th><th>Lien flux</th></tr>
+    <tr><td style="color:#8b5cf6;font-weight:600;">Tom</td><td>T&eacute;l&eacute;phonie</td><td>R&eacute;pond aux appels, qualifie, transf&egrave;re</td><td>Acquisition client</td></tr>
+    <tr><td style="color:#3b82f6;font-weight:600;">John</td><td>Marketing</td><td>Cr&eacute;e contenus, publie, analyse performances</td><td>G&eacute;n&eacute;ration de CA</td></tr>
+    <tr><td style="color:#10b981;font-weight:600;">Lou</td><td>SEO / Blog</td><td>R&eacute;dige articles optimis&eacute;s, publie sur WordPress</td><td>Trafic &rarr; leads &rarr; CA</td></tr>
+    <tr><td style="color:#f59e0b;font-weight:600;">Charly</td><td>Assistant WhatsApp</td><td>G&egrave;re emails, agenda, rappels, t&acirc;ches</td><td>Op&eacute;rations admin</td></tr>
+    <tr><td style="color:#ef4444;font-weight:600;">Elio</td><td>Commercial</td><td>Prospection LinkedIn, messages, CRM</td><td>Pipeline vente &rarr; CA</td></tr>
+    <tr><td style="color:#06b6d4;font-weight:600;">Manue</td><td>Comptabilit&eacute;</td><td>Saisie, rapprochement, factures, TVA</td><td>Flux financiers directs</td></tr>
+    <tr><td style="color:#8b5cf6;font-weight:600;">Julia</td><td>Juridique</td><td>Contrats, conformit&eacute; RGPD, actes juridiques</td><td>S&eacute;curisation flux</td></tr>
+    <tr><td style="color:#f97316;font-weight:600;">Rony</td><td>Recrutement</td><td>Offres, tri CV, planification entretiens</td><td>Co&ucirc;t RH &rarr; optimisation</td></tr>
+    <tr><td style="color:#ec4899;font-weight:600;">Micka&euml;l</td><td>Chatbot</td><td>R&eacute;pond aux clients sur le site, FAQ, conversion</td><td>Conversion &rarr; CA</td></tr>
+</table>
+
+<p>Chaque page agent contient : <strong>process diagram</strong> (5 &eacute;tapes anim&eacute;es), <strong>mockup r&eacute;sultat</strong> (interface r&eacute;aliste du livrable), <strong>features accordion</strong> (6 fonctionnalit&eacute;s), et <strong>CTA</strong>.</p>
+
+
+<!-- ==================== SECTION 5 ==================== -->
+<h1 id="s5">5. Architecture technique</h1>
+
+<h2>5.1 Architecture actuelle (MVP)</h2>
+<div class="arch-box">
+    <div class="arch-label">FRONTEND</div>
+    <div class="arch-row">
+        <div class="arch-item" style="border-color:var(--brand);color:var(--brand);">HTML/CSS/JS</div>
+        <div class="arch-item">Netlify CDN</div>
+        <div class="arch-item">Pages statiques</div>
+    </div>
+    <div class="arch-arrow">&darr;</div>
+    <div class="arch-label">ORCHESTRATION</div>
+    <div class="arch-row">
+        <div class="arch-item" style="border-color:var(--purple);color:var(--purple);">n8n (5 workflows)</div>
+        <div class="arch-item" style="border-color:var(--purple);color:var(--purple);">Webhooks REST</div>
+        <div class="arch-item" style="border-color:var(--purple);color:var(--purple);">Cron 12h</div>
+    </div>
+    <div class="arch-arrow">&darr;</div>
+    <div class="arch-label">DONN&Eacute;ES</div>
+    <div class="arch-row">
+        <div class="arch-item" style="border-color:var(--green);color:var(--green);">Airtable</div>
+    </div>
+    <div class="arch-arrow">&darr;</div>
+    <div class="arch-label">IA &amp; G&Eacute;N&Eacute;RATION</div>
+    <div class="arch-row">
+        <div class="arch-item" style="border-color:var(--blue);color:var(--blue);">Claude API</div>
+        <div class="arch-item" style="border-color:var(--blue);color:var(--blue);">HeyGen</div>
+        <div class="arch-item" style="border-color:var(--blue);color:var(--blue);">ElevenLabs</div>
+        <div class="arch-item" style="border-color:var(--blue);color:var(--blue);">Puppeteer</div>
+    </div>
+</div>
+
+<h2>5.2 Architecture cible (Business OS)</h2>
+<div class="arch-box">
+    <div class="arch-label">CHEZ LE CLIENT</div>
+    <div class="arch-row">
+        <div class="arch-item" style="border-color:var(--brand);color:var(--brand);">Serveur d&eacute;di&eacute; / VPS</div>
+        <div class="arch-item" style="border-color:var(--brand);color:var(--brand);">IA interne (LLM local)</div>
+        <div class="arch-item" style="border-color:var(--brand);color:var(--brand);">Base donn&eacute;es priv&eacute;e</div>
+    </div>
+    <div class="arch-arrow">&darr;</div>
+    <div class="arch-label">MODULES M&Eacute;TIERS</div>
+    <div class="arch-row">
+        <div class="arch-item">Social</div>
+        <div class="arch-item">CRM</div>
+        <div class="arch-item">Facturation</div>
+        <div class="arch-item">Paiement</div>
+        <div class="arch-item">Compta</div>
+        <div class="arch-item">Pilotage</div>
+    </div>
+    <div class="arch-arrow">&darr;</div>
+    <div class="arch-label">ORCHESTRATION CENTRALE</div>
+    <div class="arch-row">
+        <div class="arch-item" style="border-color:var(--purple);color:var(--purple);">Flux financiers unifi&eacute;s</div>
+        <div class="arch-item" style="border-color:var(--purple);color:var(--purple);">Donn&eacute;es centralis&eacute;es</div>
+        <div class="arch-item" style="border-color:var(--purple);color:var(--purple);">Automatisations</div>
+    </div>
+    <div class="arch-arrow">&darr;</div>
+    <div class="arch-label">CONNEXIONS EXTERNES</div>
+    <div class="arch-row">
+        <div class="arch-item" style="border-color:var(--green);color:var(--green);">Banques (Wero)</div>
+        <div class="arch-item" style="border-color:var(--green);color:var(--green);">APIs (Stripe)</div>
+        <div class="arch-item" style="border-color:var(--green);color:var(--green);">Administration fiscale</div>
+    </div>
+</div>
+
+<h2>5.3 Stack technologique</h2>
+<table>
+    <tr><th>Composant</th><th>Actuel (MVP)</th><th>Cible (Business OS)</th></tr>
+    <tr><td>Frontend</td><td>HTML/CSS/JS vanilla</td><td>React / Next.js</td></tr>
+    <tr><td>Backend</td><td>n8n + Python</td><td>Node.js / Express + n8n</td></tr>
+    <tr><td>Base de donn&eacute;es</td><td>Airtable</td><td>PostgreSQL + Redis</td></tr>
+    <tr><td>Hosting</td><td>Netlify + VPS DigitalOcean</td><td>Serveur d&eacute;di&eacute; client / Kubernetes</td></tr>
+    <tr><td>IA</td><td>Claude API</td><td>LLM local (Llama/Mistral) + Claude fallback</td></tr>
+    <tr><td>Paiement</td><td>&mdash;</td><td>Wero + Stripe + API bancaire</td></tr>
+</table>
+
+
+<!-- ==================== SECTION 6 ==================== -->
+<h1 id="s6">6. Mod&egrave;le de donn&eacute;es</h1>
+
+<h2>6.1 Table Prospects (Airtable)</h2>
+<table>
+    <tr><th>Champ</th><th>Type</th><th>Description</th></tr>
+    <tr><td><code>prospectId</code></td><td>String</td><td>Identifiant unique (slug)</td></tr>
+    <tr><td><code>company</code></td><td>String</td><td>Nom de l&rsquo;entreprise</td></tr>
+    <tr><td><code>jobTitle</code></td><td>String</td><td>Poste recherch&eacute;</td></tr>
+    <tr><td><code>salary</code></td><td>String</td><td>Salaire offre</td></tr>
+    <tr><td><code>websiteUrl</code></td><td>String</td><td>URL site web</td></tr>
+    <tr><td><code>status</code></td><td>Enum</td><td>new &rarr; sent &rarr; viewed &rarr; replied &rarr; rdv &rarr; client</td></tr>
+    <tr><td><code>analysisJson</code></td><td>JSON</td><td>Analyse IA (t&acirc;ches, &eacute;conomies, score)</td></tr>
+    <tr><td><code>viewCount</code></td><td>Number</td><td>Nombre de vues page prospect</td></tr>
+</table>
+
+
+<!-- ==================== SECTION 7 ==================== -->
+<h1 id="s7">7. APIs et int&eacute;grations</h1>
+
+<table>
+    <tr><th>Service</th><th>Usage</th><th>Endpoint</th></tr>
+    <tr><td><strong>n8n</strong></td><td>Orchestration (5 webhooks)</td><td>n8n.academiecomptable.com</td></tr>
+    <tr><td><strong>Claude</strong></td><td>Analyse IA, g&eacute;n&eacute;ration contenus</td><td>api.anthropic.com</td></tr>
+    <tr><td><strong>HeyGen</strong></td><td>Vid&eacute;os avatar</td><td>api.heygen.com/v2</td></tr>
+    <tr><td><strong>ElevenLabs</strong></td><td>Synth&egrave;se vocale (JophV0)</td><td>api.elevenlabs.io/v1</td></tr>
+    <tr><td><strong>Airtable</strong></td><td>Base de donn&eacute;es prospects</td><td>api.airtable.com/v0</td></tr>
+    <tr><td><strong>France Travail</strong></td><td>Scraping offres emploi</td><td>API publique</td></tr>
+    <tr><td><strong>Adzuna</strong></td><td>Offres emploi compl&eacute;mentaires</td><td>API publique</td></tr>
+    <tr><td><strong>Clearbit</strong></td><td>Enrichissement entreprise</td><td>API Clearbit</td></tr>
+</table>
+
+<h2>7.1 Int&eacute;grations affich&eacute;es (14 outils)</h2>
+<p>Gmail, Outlook, Slack, WhatsApp, HubSpot, LinkedIn, Instagram, Facebook, WordPress, Notion, Google Calendar, Stripe, Infogreffe, Guichet Unique.</p>
+
+
+<!-- ==================== SECTION 8 ==================== -->
+<h1 id="s8">8. Syst&egrave;me de prospection automatis&eacute;e</h1>
+
+<p>Pipeline complet en 5 &eacute;tapes :</p>
+<ol>
+    <li><strong>Scraping</strong> &mdash; France Travail + Adzuna toutes les 12h (mots-cl&eacute;s : assistant, secr&eacute;taire, comptable)</li>
+    <li><strong>Enrichissement IA</strong> &mdash; Clearbit + scraping site + analyse Claude (t&acirc;ches automatisables, &eacute;conomies, score)</li>
+    <li><strong>G&eacute;n&eacute;ration contenus</strong> &mdash; Vid&eacute;o HeyGen (avatar + voix JophV0), vid&eacute;o scroll annot&eacute;e, vid&eacute;o slides, page Instagram, LinkedIn, article SEO, chatbot</li>
+    <li><strong>Page prospect</strong> &mdash; URL unique <code>?p={prospectId}</code>, personnalisation dynamique, 12 sections</li>
+    <li><strong>Suivi pipeline</strong> &mdash; Cockpit interne (vue tableau + Kanban), statuts, statistiques</li>
+</ol>
+<p><strong>20 prospects qualifi&eacute;s</strong> actuellement dans Airtable. Prospect pilote : AVEX Avocats Associ&eacute;s (Montpellier).</p>
+
+
+<!-- ==================== SECTION 9 ==================== -->
+<h1 id="s9">9. Contenus personnalis&eacute;s</h1>
+
+<table>
+    <tr><th>Livrable</th><th>Agent</th><th>Contenu</th></tr>
+    <tr><td><strong>Page Instagram</strong></td><td>John</td><td>Profil complet, 12 posts, stories, m&eacute;triques &mdash; design premium glassmorphisme</td></tr>
+    <tr><td><strong>Page LinkedIn</strong></td><td>John</td><td>Banni&egrave;re, infos, 5 posts, &eacute;quipe &mdash; dark mode premium avec particles</td></tr>
+    <tr><td><strong>Article SEO</strong></td><td>Lou</td><td>2000+ mots, score 92/100, TOC interactive, barre progression</td></tr>
+    <tr><td><strong>Chatbot</strong></td><td>Micka&euml;l</td><td>Split layout, r&eacute;ponses contextualis&eacute;es, 5 domaines, prise RDV</td></tr>
+</table>
+
+
+<!-- ==================== SECTION 10 ==================== -->
+<h1 id="s10">10. Strat&eacute;gie Wero / BPCE</h1>
+
+<h2>10.1 Pourquoi Wero est strat&eacute;gique</h2>
+<p>Wero = paiement compte &agrave; compte (A2A), instantan&eacute;, sans carte (Visa/Mastercard), directement entre comptes bancaires. Le paiement revient au c&oelig;ur bancaire, avec moins d&rsquo;interm&eacute;diaires et plus de contr&ocirc;le.</p>
+
+<h2>10.2 Positionnement Bojob/BoPay</h2>
+<div class="callout callout--success">
+    <strong>Bojob = Orchestrateur</strong> | <strong>Wero = Rail de paiement</strong> | <strong>BPCE = Infrastructure</strong>
+</div>
+
+<h2>10.3 Opportunit&eacute;s concr&egrave;tes</h2>
+<table>
+    <tr><th>#</th><th>Opportunit&eacute;</th><th>D&eacute;tail</th></tr>
+    <tr><td>1</td><td><strong>Construire au-dessus de Wero</strong></td><td>Facturation auto + Wero, abonnement + Wero, relance + Wero, paiement 1 clic</td></tr>
+    <tr><td>2</td><td><strong>Devenir le lien business &harr; paiement</strong></td><td>La couche intelligente entre les banques et les entreprises</td></tr>
+    <tr><td>3</td><td><strong>Anticiper le e-commerce Wero</strong></td><td>Checkout Wero, abonnements r&eacute;currents, premiers &agrave; packager pour les entreprises</td></tr>
+</table>
+
+<h2>10.4 Avantage BPCE</h2>
+<ul>
+    <li>Acc&egrave;s aux <strong>flux r&eacute;els</strong> (volumes, architectures, probl&egrave;mes)</li>
+    <li>BPCE est au <strong>c&oelig;ur de Wero</strong></li>
+    <li>Identification quotidienne des <strong>frictions</strong> et <strong>opportunit&eacute;s</strong></li>
+    <li>Expertise <strong>refacturation interbancaire</strong> (niche peu exploit&eacute;e)</li>
+</ul>
+
+
+<!-- ==================== SECTION 11 ==================== -->
+<h1 id="s11">11. Convergence BoPay</h1>
+
+<p>BoPay est la couche paiement de l&rsquo;&eacute;cosyst&egrave;me Bojob. Les deux projets convergent vers un objectif commun.</p>
+
+<table>
+    <tr><th>Projet</th><th>R&ocirc;le</th><th>Focus</th></tr>
+    <tr><td><strong>Bojob</strong></td><td>Automatisation des op&eacute;rations</td><td>Agents IA, gestion m&eacute;tier, acquisition client</td></tr>
+    <tr><td><strong>BoPay</strong></td><td>Infrastructure paiement</td><td>Encaissement, flux financiers, Wero</td></tr>
+    <tr><td><strong>Fusion cible</strong></td><td>Business OS financier</td><td>Syst&egrave;me int&eacute;gr&eacute; complet &rarr; banque</td></tr>
+</table>
+
+<h2>11.1 SaaS prioritaires BoPay</h2>
+<ol>
+    <li><strong>Facturation &rarr; Paiement instantan&eacute;</strong> &mdash; chaque facture = bouton &laquo;&nbsp;Payer maintenant (Wero/CB)&nbsp;&raquo;</li>
+    <li><strong>Hub de flux financiers</strong> &mdash; agr&eacute;gation Wero + virements + CB, suivi cash temps r&eacute;el</li>
+    <li><strong>Assistant administratif financier</strong> &mdash; d&eacute;tecte facture dans email, g&eacute;n&egrave;re, envoie, relance, suit</li>
+</ol>
+
+
+<!-- ==================== SECTION 12 ==================== -->
+<h1 id="s12">12. Infrastructure et d&eacute;ploiement</h1>
+
+<table>
+    <tr><th>Composant</th><th>Plateforme</th><th>URL</th></tr>
+    <tr><td>Site web</td><td>Netlify (CDN)</td><td>bojob.netlify.app</td></tr>
+    <tr><td>Workflows n8n</td><td>VPS DigitalOcean</td><td>n8n.academiecomptable.com</td></tr>
+    <tr><td>G&eacute;n&eacute;ration vid&eacute;o</td><td>M&ecirc;me VPS</td><td>46.101.192.218</td></tr>
+    <tr><td>Base de donn&eacute;es</td><td>Airtable (cloud)</td><td>airtable.com</td></tr>
+</table>
+
+
+<!-- ==================== SECTION 13 ==================== -->
+<h1 id="s13">13. S&eacute;curit&eacute;</h1>
+
+<div class="callout callout--warning">
+    <strong>Points d&rsquo;attention actuels :</strong>
+    <ul>
+        <li>Cl&eacute;s API expos&eacute;es dans le code client</li>
+        <li>Webhooks n8n publics sans authentification</li>
+        <li>Pas de syst&egrave;me d&rsquo;authentification</li>
+    </ul>
+</div>
+
+<p><strong>Court terme :</strong> variables d&rsquo;environnement Netlify, tokens webhooks, auth cockpit.<br>
+<strong>Moyen terme :</strong> backend proxy, JWT, HTTPS n8n.<br>
+<strong>Long terme :</strong> conformit&eacute; RGPD, audit s&eacute;curit&eacute;, chiffrement, conformit&eacute; bancaire (DSP2, agr&eacute;ment ACPR).</p>
+
+
+<!-- ==================== SECTION 14 ==================== -->
+<h1 id="s14">14. Roadmap 10 ans</h1>
+
+<div class="phase">
+    <div class="phase__num" style="background:rgba(232,119,58,0.15);color:var(--brand);">1</div>
+    <div class="phase__content">
+        <h3>Phase 1 &mdash; MVP Prospection (2026 S1)</h3>
+        <p>Valider le mod&egrave;le sur 20 prospects. Signer 3 premiers clients. Livrables : pages personnalis&eacute;es, vid&eacute;os HeyGen, d&eacute;mos Instagram/LinkedIn/SEO/Chatbot.</p>
+    </div>
+</div>
+
+<div class="phase">
+    <div class="phase__num" style="background:rgba(245,158,11,0.15);color:var(--yellow);">2</div>
+    <div class="phase__content">
+        <h3>Phase 2 &mdash; Automatisation compl&egrave;te (2026 S2)</h3>
+        <p>Envoi emails automatique, tracking ouvertures/clics, relances J+3/J+7, int&eacute;gration Calendly, dashboard analytics.</p>
+    </div>
+</div>
+
+<div class="phase">
+    <div class="phase__num" style="background:rgba(59,130,246,0.15);color:var(--blue);">3</div>
+    <div class="phase__content">
+        <h3>Phase 3 &mdash; Plateforme SaaS (2027)</h3>
+        <p>Dashboard client avec login, agents r&eacute;ellement fonctionnels, int&eacute;grations actives, facturation Stripe, onboarding automatis&eacute;.</p>
+    </div>
+</div>
+
+<div class="phase">
+    <div class="phase__num" style="background:rgba(139,92,246,0.15);color:var(--purple);">4</div>
+    <div class="phase__content">
+        <h3>Phase 4 &mdash; Business OS int&eacute;gr&eacute; (2028)</h3>
+        <p>Syst&egrave;me install&eacute; chez le client (serveur + IA interne). Modules : social, CRM, facturation, paiement, compta, pilotage. Convergence Bojob + BoPay.</p>
+    </div>
+</div>
+
+<div class="phase">
+    <div class="phase__num" style="background:rgba(34,197,94,0.15);color:var(--green);">5</div>
+    <div class="phase__content">
+        <h3>Phase 5 &mdash; Int&eacute;gration Wero &amp; Flux (2029)</h3>
+        <p>Paiement Wero int&eacute;gr&eacute;, encaissement instantan&eacute;, hub de flux financiers, API paiements, premiers cas d&rsquo;usage bancaires.</p>
+    </div>
+</div>
+
+<div class="phase">
+    <div class="phase__num" style="background:rgba(6,182,212,0.15);color:var(--cyan);">6</div>
+    <div class="phase__content">
+        <h3>Phase 6 &mdash; Infrastructure financi&egrave;re (2030-2032)</h3>
+        <p>Compte pro int&eacute;gr&eacute;, wallet entreprise, API financ&egrave;re, cr&eacute;dit/financement. Demande d&rsquo;agr&eacute;ment &eacute;tablissement de paiement (ACPR).</p>
+    </div>
+</div>
+
+<div class="phase">
+    <div class="phase__num" style="background:rgba(255,255,255,0.08);color:var(--white);">7</div>
+    <div class="phase__content">
+        <h3>Phase 7 &mdash; Banque (2033-2036)</h3>
+        <p>Agr&eacute;ment bancaire complet. Gestion compl&egrave;te des flux : paiements, &eacute;pargne, cr&eacute;dit, assurance. Expansion europ&eacute;enne. Le syst&egrave;me nerveux financier des entreprises.</p>
+    </div>
+</div>
+
+<div class="callout" style="margin-top:40px;">
+    <strong>Vision finale :</strong> Bojob ne construit pas des outils. Bojob construit un syst&egrave;me int&eacute;gr&eacute; qui orchestre toute la vie financi&egrave;re des entreprises, de l&rsquo;acquisition du premier client jusqu&rsquo;&agrave; la gestion bancaire compl&egrave;te.
+</div>
+
+
+<!-- FOOTER -->
+<div style="text-align:center;margin:80px 0 40px;padding:40px;border-top:1px solid var(--border);">
+    <div style="font-size:1.8rem;font-weight:700;color:var(--white);margin-bottom:8px;">Bo<span style="color:var(--brand);">job</span></div>
+    <p style="font-size:0.9rem;font-style:italic;color:var(--text);max-width:500px;margin:0 auto 20px;">Automatiser le travail. Orchestrer les flux. Devenir la banque.</p>
+    <p style="font-size:0.82rem;">Document r&eacute;dig&eacute; le 9 avril 2026<br>
+    Auteur : Joph Smith &mdash; Fondateur<br>
+    mjophsmith@gmail.com &bull; 06 20 46 77 56</p>
+</div>
+
+</div>
+</body>
+</html>

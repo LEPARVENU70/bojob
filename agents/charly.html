@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charly &mdash; Assistant G&eacute;n&eacute;ral (WhatsApp) | Bojob</title>
+    <meta name="description" content="Charly est votre assistant personnel sur WhatsApp. Il g&egrave;re vos emails, cr&eacute;e des r&eacute;unions et ex&eacute;cute vos demandes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/agents.css">
+    <style>
+        :root {
+            --agent-color: #f59e0b;
+            --agent-color-alpha: rgba(245,158,11,0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar__inner">
+            <a href="../index.html" class="navbar__logo"><span class="navbar__logo-text">Bojob</span></a>
+            <ul class="navbar__links" id="navLinks">
+                <li><a href="../index.html#agents">Agents IA</a></li>
+                <li><a href="../index.html#pricing">Tarifs</a></li>
+                <li><a href="../index.html#faq">FAQ</a></li>
+            </ul>
+            <div class="navbar__right">
+                <a href="tel:0620467856" class="navbar__phone">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.66 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.76.3 1.55.53 2.36.66A2 2 0 0 1 22 16.92z"/></svg>
+                    06 20 46 78 56
+                </a>
+                <a href="../index.html#cta" class="btn btn--primary btn--sm">D&eacute;mo gratuite</a>
+            </div>
+            <button class="navbar__burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="agent-hero">
+        <div class="container">
+            <div class="agent-hero__inner">
+                <div class="agent-hero__avatar-wrap">
+                    <div class="agent-hero__avatar-glow"></div>
+                    <img src="../assets/avatars/antoine.jpg" alt="Charly" class="agent-hero__avatar">
+                </div>
+                <div class="agent-hero__badge"><span class="agent-hero__badge-dot"></span>Agent en ligne</div>
+                <h1 class="agent-hero__title">D&eacute;couvrez Charly</h1>
+                <p class="agent-hero__role">Assistant G&eacute;n&eacute;ral (WhatsApp)</p>
+                <p class="agent-hero__desc">Charly est votre assistant personnel accessible directement depuis WhatsApp. Il g&egrave;re vos emails, cr&eacute;e des r&eacute;unions Google Meet, recherche des informations et vous envoie des rappels intelligents.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROCESS DIAGRAM ========== -->
+    <section class="section agent-process">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Processus</span>
+                <h2 class="section-title">Comment Charly travaille</h2>
+            </div>
+            <div class="process-diagram">
+                <div class="process-step">
+                    <div class="process-step__icon">&#128241;</div>
+                    <div class="process-step__title">Message WhatsApp</div>
+                    <div class="process-step__desc">Vous envoyez votre demande en langage naturel</div>
+                </div>
+                <div class="process-arrow"><div class="process-arrow__line"></div></div>
+                <div class="process-step">
+                    <div class="process-step__icon">&#129504;</div>
+                    <div class="process-step__title">Charly comprend</div>
+                    <div class="process-step__desc">Analyse l'intention et identifie l'action</div>
+                </div>
+                <div class="process-arrow"><div class="process-arrow__line"></div></div>
+                <div class="process-step">
+                    <div class="process-step__icon">&#9889;</div>
+                    <div class="process-step__title">Ex&eacute;cute l'action</div>
+                    <div class="process-step__desc">Email, Meet, recherche, rappel...</div>
+                </div>
+                <div class="process-arrow"><div class="process-arrow__line"></div></div>
+                <div class="process-step">
+                    <div class="process-step__icon">&#9989;</div>
+                    <div class="process-step__title">Confirme</div>
+                    <div class="process-step__desc">Vous recevez la confirmation instantan&eacute;e</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== RESULT MOCKUP ========== -->
+    <section class="section agent-mockup">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">R&eacute;sultat</span>
+                <h2 class="section-title">R&eacute;sultat concret</h2>
+            </div>
+            <div class="mockup-container">
+                <div class="charly-dual-panel">
+                    <!-- LEFT: WhatsApp Phone -->
+                    <div class="whatsapp-chat" id="charlyChat">
+                        <div class="whatsapp-chat__header">
+                            <div class="whatsapp-chat__avatar">C</div>
+                            <div>
+                                <div class="whatsapp-chat__name">Charly IA</div>
+                                <div class="whatsapp-chat__status">en ligne</div>
+                            </div>
+                        </div>
+                        <div class="whatsapp-chat__messages" id="charlyMessages">
+                            <!-- Messages will be animated in by JS -->
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Reflexion Panel -->
+                    <div class="charly-reflexion" id="charlyReflexion">
+                        <div class="charly-reflexion__title">
+                            <div class="charly-reflexion__title-icon">&#129504;</div>
+                            R&eacute;flexion Charly
+                        </div>
+                        <!-- Cards will be animated in by JS -->
+                    </div>
+                </div>
+                <div class="completion-banner" id="charlyBanner">&#10003; 3 t&acirc;ches ex&eacute;cut&eacute;es en 45 secondes</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURES ========== -->
+    <section class="section agent-features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Fonctionnalit&eacute;s</span>
+                <h2 class="section-title">Ce que Charly fait pour vous</h2>
+            </div>
+            <div class="agent-features__grid">
+                <div class="agent-feature-item active">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                        <span class="agent-feature-item__label">Pilotage via WhatsApp</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Envoyez un simple message WhatsApp en langage naturel. Charly comprend votre intention et ex&eacute;cute imm&eacute;diatement.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+                        <span class="agent-feature-item__label">Gestion de vos emails</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Charly lit, r&eacute;sume et r&eacute;pond &agrave; vos emails. Dictez-lui le contenu, il r&eacute;dige et envoie avec le bon ton professionnel.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg></div>
+                        <span class="agent-feature-item__label">Cr&eacute;ation de Google Meet</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Charly cr&eacute;e des liens Meet en un message, envoie les invitations et ajoute l'&eacute;v&eacute;nement &agrave; votre Google Calendar.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+                        <span class="agent-feature-item__label">Recherche d'informations</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Besoin d'une info ? Charly cherche sur le web, dans vos documents ou dans vos donn&eacute;es CRM et vous renvoie une synth&egrave;se.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                        <span class="agent-feature-item__label">Synth&egrave;se de documents</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Envoyez un PDF, un contrat ou un rapport : Charly le lit et vous renvoie un r&eacute;sum&eacute; en quelques lignes.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></div>
+                        <span class="agent-feature-item__label">Rappels et notifications</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Charly vous envoie des rappels intelligents : RDV &agrave; venir, &eacute;ch&eacute;ances, suivis clients. Jamais plus d'oubli.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="section agent-how">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Mise en place</span>
+                <h2 class="section-title">Comment &ccedil;a marche ?</h2>
+            </div>
+            <div class="agent-how__steps">
+                <div class="agent-step">
+                    <div class="agent-step__number">1</div>
+                    <h3 class="agent-step__title">Connectez</h3>
+                    <p class="agent-step__desc">Ajoutez Charly &agrave; vos contacts WhatsApp et connectez vos outils (Gmail, Calendar).</p>
+                </div>
+                <div class="agent-step">
+                    <div class="agent-step__number">2</div>
+                    <h3 class="agent-step__title">Configurez</h3>
+                    <p class="agent-step__desc">D&eacute;finissez vos pr&eacute;f&eacute;rences : ton des emails, rappels, acc&egrave;s aux outils.</p>
+                </div>
+                <div class="agent-step">
+                    <div class="agent-step__number">3</div>
+                    <h3 class="agent-step__title">Automatisez</h3>
+                    <p class="agent-step__desc">Envoyez un message &agrave; Charly et il s'occupe du reste. C'est aussi simple que &ccedil;a.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="section agent-cta">
+        <div class="container">
+            <div class="agent-cta__inner">
+                <h2 class="agent-cta__title">Pr&ecirc;t &agrave; avoir un assistant personnel ?</h2>
+                <p class="agent-cta__subtitle">Essayez Charly gratuitement et lib&eacute;rez votre emploi du temps d&egrave;s aujourd'hui.</p>
+                <a href="../index.html#cta" class="btn btn--primary btn--lg btn--agent">Essayer Charly gratuitement &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== OTHER AGENTS ========== -->
+    <section class="section agent-others">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">L'&eacute;quipe</span>
+                <h2 class="section-title">D&eacute;couvrez les autres agents</h2>
+            </div>
+            <div class="agent-others__grid">
+                <a href="tom.html" class="agent-others__card"><img src="../assets/avatars/thomas.jpg" alt="Tom" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Tom</span><span class="agent-others__card-role">T&eacute;l&eacute;phonie</span></div></a>
+                <a href="john.html" class="agent-others__card"><img src="../assets/avatars/lucas.jpg" alt="John" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">John</span><span class="agent-others__card-role">Marketing</span></div></a>
+                <a href="lou.html" class="agent-others__card"><img src="../assets/avatars/sophie.jpg" alt="Lou" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Lou</span><span class="agent-others__card-role">SEO</span></div></a>
+                <a href="elio.html" class="agent-others__card"><img src="../assets/avatars/hugo.jpg" alt="Elio" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Elio</span><span class="agent-others__card-role">Commercial</span></div></a>
+                <a href="manue.html" class="agent-others__card"><img src="../assets/avatars/marie.jpg" alt="Manue" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Manue</span><span class="agent-others__card-role">Comptabilit&eacute;</span></div></a>
+                <a href="julia.html" class="agent-others__card"><img src="../assets/avatars/julie.jpg" alt="Julia" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Julia</span><span class="agent-others__card-role">Juridique</span></div></a>
+                <a href="rony.html" class="agent-others__card"><img src="../assets/avatars/nicolas.jpg" alt="Rony" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Rony</span><span class="agent-others__card-role">RH</span></div></a>
+                <a href="mickael.html" class="agent-others__card"><img src="../assets/avatars/camille.jpg" alt="Mickael" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Mickael</span><span class="agent-others__card-role">Chatbot</span></div></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <div class="footer__brand"><span class="navbar__logo-text">Bojob</span><p class="footer__tagline">Vos assistants IA, pr&ecirc;ts &agrave; travailler.</p></div>
+                <div class="footer__links">
+                    <div class="footer__col"><h4>Produit</h4><a href="../index.html#agents">Agents IA</a><a href="../index.html#integrations">Int&eacute;grations</a><a href="../index.html#pricing">Tarifs</a></div>
+                    <div class="footer__col"><h4>Entreprise</h4><a href="#">&Agrave; propos</a><a href="#">Blog</a><a href="#">Carri&egrave;res</a></div>
+                    <div class="footer__col"><h4>L&eacute;gal</h4><a href="#">CGV</a><a href="#">Confidentialit&eacute;</a><a href="#">Mentions l&eacute;gales</a></div>
+                </div>
+            </div>
+            <div class="footer__bottom"><p>&copy; 2025 Bojob. Tous droits r&eacute;serv&eacute;s.</p></div>
+        </div>
+    </footer>
+
+    <script>
+    window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('navbar--scrolled', window.scrollY > 40); });
+    document.getElementById('navBurger')?.addEventListener('click', () => { document.getElementById('navLinks').classList.toggle('navbar__links--open'); });
+    document.querySelectorAll('.agent-feature-item__header').forEach(btn => {
+        btn.addEventListener('click', () => { const item = btn.closest('.agent-feature-item'); const isActive = item.classList.contains('active'); document.querySelectorAll('.agent-feature-item').forEach(i => i.classList.remove('active')); if (!isActive) item.classList.add('active'); });
+    });
+
+    /* ========== CHARLY ANIMATION ========== */
+    (function() {
+        let played = false;
+        const msgContainer = document.getElementById('charlyMessages');
+        const reflexion = document.getElementById('charlyReflexion');
+        const banner = document.getElementById('charlyBanner');
+
+        const conversation = [
+            { type: 'user', text: 'Charly, envoie un email \u00e0 clement@gmail.com pour confirmer le RDV de demain', time: '09:14' },
+            { type: 'bot', html: '<span class="chat-msg__check">&#10003;</span> Email envoy\u00e9 \u00e0 clement@gmail.com<br><strong>Objet :</strong> Confirmation RDV du 25/03<br><strong>Contenu :</strong> Rappel de votre rendez-vous demain \u00e0 14h.', time: '09:14' },
+            { type: 'user', text: 'Cr\u00e9e un Google Meet pour 14h', time: '09:15' },
+            { type: 'bot', html: '<span class="chat-msg__check">&#10003;</span> Lien Meet cr\u00e9\u00e9 : <span style="color:#3b82f6;text-decoration:underline">meet.google.com/abc-def-ghi</span><br><span class="chat-msg__check">&#10003;</span> Invitation envoy\u00e9e \u00e0 clement@gmail.com<br><span class="chat-msg__check">&#10003;</span> Ajout\u00e9 \u00e0 votre agenda Google', time: '09:15' },
+            { type: 'user', text: 'R\u00e9sume-moi les 3 derniers emails de Sophie Leclerc', time: '09:18' },
+            { type: 'bot', html: '\ud83d\udce9 <strong>3 emails de Sophie Leclerc :</strong><br><br>1. <strong>22/03</strong> \u2014 Demande de devis pour audit annuel<br>2. <strong>20/03</strong> \u2014 Envoi des pi\u00e8ces justificatives (3 PJ)<br>3. <strong>18/03</strong> \u2014 Confirmation de la date de cl\u00f4ture', time: '09:18' }
+        ];
+
+        const reflexionCards = [
+            [
+                { label: 'Action d\u00e9tect\u00e9e', value: '\ud83d\udce7 Email \u00e0 envoyer', icon: '' },
+                { label: 'Destinataire', value: 'clement@gmail.com', icon: '' },
+                { label: 'R\u00e9sultat', value: 'Email envoy\u00e9 avec succ\u00e8s \u2713', icon: '', success: true }
+            ],
+            [
+                { label: 'Action d\u00e9tect\u00e9e', value: '\ud83d\udcf9 Cr\u00e9ation Google Meet', icon: '' },
+                { label: 'Heure planifi\u00e9e', value: '14h00 \u2014 25/03/2026', icon: '' },
+                { label: 'R\u00e9sultat', value: 'Meet cr\u00e9\u00e9 + invitation envoy\u00e9e \u2713', icon: '', success: true }
+            ],
+            [
+                { label: 'Action d\u00e9tect\u00e9e', value: '\ud83d\udd0d Recherche emails', icon: '' },
+                { label: 'Source', value: 'Gmail \u2014 Sophie Leclerc', icon: '' },
+                { label: 'R\u00e9sultat', value: '3 emails r\u00e9sum\u00e9s \u2713', icon: '', success: true }
+            ]
+        ];
+
+        function typewriter(el, text, speed, cb) {
+            let i = 0;
+            const cursor = document.createElement('span');
+            cursor.className = 'typewriter-cursor';
+            el.appendChild(cursor);
+            const iv = setInterval(() => {
+                if (i < text.length) {
+                    el.insertBefore(document.createTextNode(text[i]), cursor);
+                    i++;
+                } else {
+                    clearInterval(iv);
+                    cursor.remove();
+                    if (cb) cb();
+                }
+            }, speed);
+        }
+
+        function addTypingIndicator() {
+            const ti = document.createElement('div');
+            ti.className = 'typing-indicator';
+            ti.innerHTML = '<div class="typing-indicator__dot"></div><div class="typing-indicator__dot"></div><div class="typing-indicator__dot"></div>';
+            msgContainer.appendChild(ti);
+            msgContainer.scrollTop = msgContainer.scrollHeight;
+            return ti;
+        }
+
+        function addReflexionCards(groupIndex, cb) {
+            const cards = reflexionCards[groupIndex];
+            if (!cards) { if (cb) cb(); return; }
+            /* Clear previous cards */
+            reflexion.querySelectorAll('.reflexion-card').forEach(c => c.remove());
+            let idx = 0;
+            function nextCard() {
+                if (idx >= cards.length) { if (cb) cb(); return; }
+                const c = cards[idx];
+                const card = document.createElement('div');
+                card.className = 'reflexion-card' + (c.success ? ' reflexion-card--success' : '');
+                card.innerHTML = '<div class="reflexion-card__label">' + c.label + '</div><div class="reflexion-card__value">' + c.value + '</div>';
+                reflexion.appendChild(card);
+                setTimeout(() => { card.classList.add('anim-visible'); }, 50);
+                idx++;
+                setTimeout(nextCard, 500);
+            }
+            nextCard();
+        }
+
+        function runAnimation() {
+            let msgIdx = 0;
+            let pairIdx = 0;
+
+            function nextPair() {
+                if (msgIdx >= conversation.length) {
+                    setTimeout(() => { banner.classList.add('anim-visible'); }, 600);
+                    return;
+                }
+                const userMsg = conversation[msgIdx];
+                const botMsg = conversation[msgIdx + 1];
+
+                /* User message with typewriter */
+                const userEl = document.createElement('div');
+                userEl.className = 'chat-msg chat-msg--user';
+                userEl.style.opacity = '0';
+                msgContainer.appendChild(userEl);
+                setTimeout(() => { userEl.style.opacity = '1'; }, 50);
+
+                typewriter(userEl, userMsg.text, 30, () => {
+                    const timeEl = document.createElement('div');
+                    timeEl.className = 'chat-msg__time';
+                    timeEl.textContent = userMsg.time;
+                    userEl.appendChild(timeEl);
+                    msgContainer.scrollTop = msgContainer.scrollHeight;
+
+                    /* Typing indicator */
+                    setTimeout(() => {
+                        const ti = addTypingIndicator();
+
+                        /* Show reflexion cards in sync */
+                        addReflexionCards(pairIdx, null);
+
+                        setTimeout(() => {
+                            ti.remove();
+                            /* Bot message slides in */
+                            const botEl = document.createElement('div');
+                            botEl.className = 'chat-msg chat-msg--bot anim-hidden anim-slide-left';
+                            botEl.innerHTML = botMsg.html + '<div class="chat-msg__time">' + botMsg.time + '</div>';
+                            msgContainer.appendChild(botEl);
+                            setTimeout(() => {
+                                botEl.classList.remove('anim-hidden', 'anim-slide-left');
+                                botEl.classList.add('anim-visible');
+                                msgContainer.scrollTop = msgContainer.scrollHeight;
+                            }, 50);
+
+                            msgIdx += 2;
+                            pairIdx++;
+                            setTimeout(nextPair, 1000);
+                        }, 1500);
+                    }, 800);
+                });
+            }
+
+            setTimeout(nextPair, 1500);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !played) {
+                    played = true;
+                    runAnimation();
+                }
+            });
+        }, { threshold: 0.3 });
+
+        observer.observe(document.querySelector('.agent-mockup'));
+    })();
+    </script>
+<script>
+(function(){
+  try {
+    var pid = sessionStorage.getItem("bojob_prospect");
+    if (pid) {
+      document.querySelectorAll("a[href]").forEach(function(a) {
+        var href = a.getAttribute("href");
+        if (href && href.indexOf("index.html") >= 0 && href.indexOf("?p=") === -1) {
+          a.setAttribute("href", href + "?p=" + encodeURIComponent(pid));
+        }
+      });
+    }
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>

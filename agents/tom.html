@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tom &mdash; T&eacute;l&eacute;phonie &amp; Relation Client | Bojob</title>
+    <meta name="description" content="Tom r&eacute;pond &agrave; vos appels 24/7, qualifie les demandes et oriente les clients. Agent IA t&eacute;l&eacute;phonie automatis&eacute;.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/agents.css">
+    <style>
+        :root {
+            --agent-color: #8b5cf6;
+            --agent-color-alpha: rgba(139,92,246,0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar__inner">
+            <a href="../index.html" class="navbar__logo"><span class="navbar__logo-text">Bojob</span></a>
+            <ul class="navbar__links" id="navLinks">
+                <li><a href="../index.html#agents">Agents IA</a></li>
+                <li><a href="../index.html#pricing">Tarifs</a></li>
+                <li><a href="../index.html#faq">FAQ</a></li>
+            </ul>
+            <div class="navbar__right">
+                <a href="tel:0620467856" class="navbar__phone">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.66 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.76.3 1.55.53 2.36.66A2 2 0 0 1 22 16.92z"/></svg>
+                    06 20 46 78 56
+                </a>
+                <a href="../index.html#cta" class="btn btn--primary btn--sm">D&eacute;mo gratuite</a>
+            </div>
+            <button class="navbar__burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="agent-hero">
+        <div class="container">
+            <div class="agent-hero__inner">
+                <div class="agent-hero__avatar-wrap">
+                    <div class="agent-hero__avatar-glow"></div>
+                    <img src="../assets/avatars/thomas.jpg" alt="Tom" class="agent-hero__avatar">
+                </div>
+                <div class="agent-hero__badge"><span class="agent-hero__badge-dot"></span>Agent en ligne</div>
+                <h1 class="agent-hero__title">D&eacute;couvrez Tom</h1>
+                <p class="agent-hero__role">T&eacute;l&eacute;phonie &amp; Relation Client</p>
+                <p class="agent-hero__desc">Tom r&eacute;pond &agrave; vos appels, qualifie les demandes et oriente les clients vers le bon interlocuteur. Il g&egrave;re jusqu'&agrave; 10 000 appels simultan&eacute;s et produit des comptes-rendus instantan&eacute;s.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROCESS DIAGRAM ========== -->
+    <section class="section agent-process">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Processus</span>
+                <h2 class="section-title">Comment Tom travaille</h2>
+            </div>
+            <div class="process-diagram">
+                <div class="process-step">
+                    <div class="process-step__icon">&#128222;</div>
+                    <div class="process-step__title">Appel entrant</div>
+                    <div class="process-step__desc">Un client ou prospect appelle votre num&eacute;ro</div>
+                </div>
+                <div class="process-arrow"><div class="process-arrow__line"></div></div>
+                <div class="process-step">
+                    <div class="process-step__icon">&#129302;</div>
+                    <div class="process-step__title">Tom d&eacute;croche</div>
+                    <div class="process-step__desc">R&eacute;ponse instantan&eacute;e, accueil personnalis&eacute;</div>
+                </div>
+                <div class="process-arrow"><div class="process-arrow__line"></div></div>
+                <div class="process-step">
+                    <div class="process-step__icon">&#128269;</div>
+                    <div class="process-step__title">Qualification</div>
+                    <div class="process-step__desc">Identifie le besoin, pose les bonnes questions</div>
+                </div>
+                <div class="process-arrow"><div class="process-arrow__line"></div></div>
+                <div class="process-step">
+                    <div class="process-step__icon">&#128172;</div>
+                    <div class="process-step__title">Transfert ou message</div>
+                    <div class="process-step__desc">Redirige ou prend un message d&eacute;taill&eacute;</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== RESULT MOCKUP ========== -->
+    <section class="section agent-mockup">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">R&eacute;sultat</span>
+                <h2 class="section-title">R&eacute;sultat concret</h2>
+            </div>
+            <div class="mockup-container">
+                <div class="mockup-window">
+                    <div class="mockup-window__bar">
+                        <div class="mockup-window__dot mockup-window__dot--red"></div>
+                        <div class="mockup-window__dot mockup-window__dot--yellow"></div>
+                        <div class="mockup-window__dot mockup-window__dot--green"></div>
+                        <span class="mockup-window__title">Tom &mdash; Journal d'appels</span>
+                    </div>
+                    <div class="mockup-window__body">
+                        <table class="call-log-table">
+                            <thead>
+                                <tr>
+                                    <th>Appelant</th>
+                                    <th>Heure</th>
+                                    <th>Dur&eacute;e</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td style="color:var(--white);font-weight:500">Marie Dupont</td>
+                                    <td>09:14</td>
+                                    <td>3m 22s</td>
+                                    <td><span class="call-badge call-badge--qualified">Qualifi&eacute; &#10003;</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="color:var(--white);font-weight:500">SAS Technoplus</td>
+                                    <td>09:47</td>
+                                    <td>5m 08s</td>
+                                    <td><span class="call-badge call-badge--rdv">RDV pris</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="color:var(--white);font-weight:500">Jean-Pierre Martin</td>
+                                    <td>10:03</td>
+                                    <td>1m 45s</td>
+                                    <td><span class="call-badge call-badge--message">Message transmis</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="color:var(--white);font-weight:500">Cabinet Moreau</td>
+                                    <td>10:31</td>
+                                    <td>4m 12s</td>
+                                    <td><span class="call-badge call-badge--qualified">Qualifi&eacute; &#10003;</span></td>
+                                </tr>
+                                <tr>
+                                    <td style="color:var(--white);font-weight:500">Sophie Leclerc</td>
+                                    <td>11:05</td>
+                                    <td>2m 56s</td>
+                                    <td><span class="call-badge call-badge--rdv">RDV pris</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="live-call-panel">
+                            <div class="live-call-panel__header">
+                                <div class="live-call-panel__pulse"></div>
+                                <span class="live-call-panel__label">Appel en cours</span>
+                                <span class="live-call-panel__caller">Patrick Leroy &mdash; 06 12 34 56 78</span>
+                            </div>
+                            <div class="live-transcript">
+                                <div class="live-transcript__line"><strong>Tom :</strong> Bonjour, soci&eacute;t&eacute; Martin &amp; Associ&eacute;s, Tom &agrave; votre service. Comment puis-je vous aider ?</div>
+                                <div class="live-transcript__line"><strong>Patrick :</strong> Bonjour, j'aimerais prendre rendez-vous avec M. Martin pour un audit comptable.</div>
+                                <div class="live-transcript__line"><strong>Tom :</strong> Bien s&ucirc;r ! M. Martin est disponible jeudi 27 mars &agrave; 14h ou vendredi 28 &agrave; 10h. Quel cr&eacute;neau vous convient ?<span class="live-transcript__cursor"></span></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURES ========== -->
+    <section class="section agent-features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Fonctionnalit&eacute;s</span>
+                <h2 class="section-title">Ce que Tom fait pour vous</h2>
+            </div>
+            <div class="agent-features__grid">
+                <div class="agent-feature-item active">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.66 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.76.3 1.55.53 2.36.66A2 2 0 0 1 22 16.92z"/></svg></div>
+                        <span class="agent-feature-item__label">R&eacute;ception d'appels 24/7</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Tom ne dort jamais. Il r&eacute;pond &agrave; chaque appel en moins d'une seconde, de jour comme de nuit, week-ends et jours f&eacute;ri&eacute;s inclus.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+                        <span class="agent-feature-item__label">Qualification des prospects</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Tom identifie le besoin de l'appelant, collecte les informations cl&eacute;s (nom, soci&eacute;t&eacute;, besoin, budget) et attribue un score de qualification.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                        <span class="agent-feature-item__label">Prise de rendez-vous par t&eacute;l&eacute;phone</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Tom consulte votre agenda en temps r&eacute;el et propose des cr&eacute;neaux disponibles. Le RDV est confirm&eacute; par SMS et email automatiquement.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                        <span class="agent-feature-item__label">Transfert vers un humain si besoin</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Quand la situation l'exige, Tom transf&egrave;re l'appel vers le bon collaborateur avec un r&eacute;sum&eacute; complet de la conversation.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+                        <span class="agent-feature-item__label">Compte-rendu instantan&eacute;</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Apr&egrave;s chaque appel, Tom g&eacute;n&egrave;re un compte-rendu structur&eacute; : objet, actions &agrave; mener, suivi n&eacute;cessaire. Envoy&eacute; par email ou CRM.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                        <span class="agent-feature-item__label">Disponible en 140 langues</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Tom d&eacute;tecte automatiquement la langue de l'appelant et s'adapte. 140 langues support&eacute;es nativement.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="section agent-how">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Mise en place</span>
+                <h2 class="section-title">Comment &ccedil;a marche ?</h2>
+            </div>
+            <div class="agent-how__steps">
+                <div class="agent-step">
+                    <div class="agent-step__number">1</div>
+                    <h3 class="agent-step__title">Connectez</h3>
+                    <p class="agent-step__desc">Redirigez votre ligne t&eacute;l&eacute;phonique vers Tom. Compatible tous op&eacute;rateurs.</p>
+                </div>
+                <div class="agent-step">
+                    <div class="agent-step__number">2</div>
+                    <h3 class="agent-step__title">Configurez</h3>
+                    <p class="agent-step__desc">D&eacute;finissez le script d'accueil, les r&egrave;gles de qualification et les transferts.</p>
+                </div>
+                <div class="agent-step">
+                    <div class="agent-step__number">3</div>
+                    <h3 class="agent-step__title">Automatisez</h3>
+                    <p class="agent-step__desc">Tom r&eacute;pond &agrave; chaque appel et vous envoie les comptes-rendus en temps r&eacute;el.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="section agent-cta">
+        <div class="container">
+            <div class="agent-cta__inner">
+                <h2 class="agent-cta__title">Pr&ecirc;t &agrave; ne plus jamais manquer un appel ?</h2>
+                <p class="agent-cta__subtitle">Essayez Tom gratuitement et transformez chaque appel en opportunit&eacute;.</p>
+                <a href="../index.html#cta" class="btn btn--primary btn--lg btn--agent">Essayer Tom gratuitement &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== OTHER AGENTS ========== -->
+    <section class="section agent-others">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">L'&eacute;quipe</span>
+                <h2 class="section-title">D&eacute;couvrez les autres agents</h2>
+            </div>
+            <div class="agent-others__grid">
+                <a href="john.html" class="agent-others__card"><img src="../assets/avatars/lucas.jpg" alt="John" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">John</span><span class="agent-others__card-role">Marketing</span></div></a>
+                <a href="lou.html" class="agent-others__card"><img src="../assets/avatars/sophie.jpg" alt="Lou" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Lou</span><span class="agent-others__card-role">SEO</span></div></a>
+                <a href="charly.html" class="agent-others__card"><img src="../assets/avatars/antoine.jpg" alt="Charly" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Charly</span><span class="agent-others__card-role">Assistant</span></div></a>
+                <a href="elio.html" class="agent-others__card"><img src="../assets/avatars/hugo.jpg" alt="Elio" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Elio</span><span class="agent-others__card-role">Commercial</span></div></a>
+                <a href="manue.html" class="agent-others__card"><img src="../assets/avatars/marie.jpg" alt="Manue" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Manue</span><span class="agent-others__card-role">Comptabilit&eacute;</span></div></a>
+                <a href="julia.html" class="agent-others__card"><img src="../assets/avatars/julie.jpg" alt="Julia" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Julia</span><span class="agent-others__card-role">Juridique</span></div></a>
+                <a href="rony.html" class="agent-others__card"><img src="../assets/avatars/nicolas.jpg" alt="Rony" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Rony</span><span class="agent-others__card-role">RH</span></div></a>
+                <a href="mickael.html" class="agent-others__card"><img src="../assets/avatars/camille.jpg" alt="Mickael" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Mickael</span><span class="agent-others__card-role">Chatbot</span></div></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <div class="footer__brand"><span class="navbar__logo-text">Bojob</span><p class="footer__tagline">Vos assistants IA, pr&ecirc;ts &agrave; travailler.</p></div>
+                <div class="footer__links">
+                    <div class="footer__col"><h4>Produit</h4><a href="../index.html#agents">Agents IA</a><a href="../index.html#integrations">Int&eacute;grations</a><a href="../index.html#pricing">Tarifs</a></div>
+                    <div class="footer__col"><h4>Entreprise</h4><a href="#">&Agrave; propos</a><a href="#">Blog</a><a href="#">Carri&egrave;res</a></div>
+                    <div class="footer__col"><h4>L&eacute;gal</h4><a href="#">CGV</a><a href="#">Confidentialit&eacute;</a><a href="#">Mentions l&eacute;gales</a></div>
+                </div>
+            </div>
+            <div class="footer__bottom"><p>&copy; 2025 Bojob. Tous droits r&eacute;serv&eacute;s.</p></div>
+        </div>
+    </footer>
+
+    <script>
+    window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('navbar--scrolled', window.scrollY > 40); });
+    document.getElementById('navBurger')?.addEventListener('click', () => { document.getElementById('navLinks').classList.toggle('navbar__links--open'); });
+    document.querySelectorAll('.agent-feature-item__header').forEach(btn => {
+        btn.addEventListener('click', () => { const item = btn.closest('.agent-feature-item'); const isActive = item.classList.contains('active'); document.querySelectorAll('.agent-feature-item').forEach(i => i.classList.remove('active')); if (!isActive) item.classList.add('active'); });
+    });
+
+    /* ========== TOM ANIMATION ========== */
+    (function() {
+        let played = false;
+
+        function typewriter(el, text, speed, cb) {
+            el.innerHTML = '';
+            let i = 0;
+            const cursor = document.createElement('span');
+            cursor.className = 'typewriter-cursor';
+            el.appendChild(cursor);
+            const iv = setInterval(() => {
+                if (i < text.length) {
+                    el.insertBefore(document.createTextNode(text[i]), cursor);
+                    i++;
+                } else {
+                    clearInterval(iv);
+                    cursor.remove();
+                    if (cb) cb();
+                }
+            }, speed);
+        }
+
+        function runAnimation() {
+            const callRows = document.querySelectorAll('.call-log-table tbody tr');
+            const livePanel = document.querySelector('.live-call-panel');
+            const liveLines = document.querySelectorAll('.live-transcript__line');
+            const livePulse = document.querySelector('.live-call-panel__pulse');
+            const phoneIcon = document.querySelector('.process-step__icon');
+
+            /* Hide elements */
+            callRows.forEach(r => { r.style.opacity = '0'; r.style.transform = 'translateY(10px)'; r.style.transition = 'opacity 0.4s, transform 0.4s'; });
+            livePanel.style.opacity = '0'; livePanel.style.transform = 'translateY(15px)'; livePanel.style.transition = 'opacity 0.5s, transform 0.5s';
+            liveLines.forEach(l => { l.style.opacity = '0'; l.style.transition = 'opacity 0.4s'; });
+
+            /* Step 1: Phone ring icon pulse */
+            setTimeout(() => {
+                if (phoneIcon) phoneIcon.classList.add('phone-ring-anim');
+
+                /* Step 2: Call entries appear one by one */
+                setTimeout(() => {
+                    callRows.forEach((row, i) => {
+                        setTimeout(() => {
+                            row.style.opacity = '1';
+                            row.style.transform = 'translateY(0)';
+                        }, i * 400);
+                    });
+
+                    /* Step 3: Live call panel appears */
+                    setTimeout(() => {
+                        livePanel.style.opacity = '1';
+                        livePanel.style.transform = 'translateY(0)';
+
+                        /* Step 4: Transcript lines appear one by one */
+                        const lineTexts = [];
+                        liveLines.forEach(l => { lineTexts.push(l.innerHTML); });
+
+                        liveLines.forEach((line, i) => {
+                            setTimeout(() => {
+                                line.style.opacity = '1';
+                            }, i * 800);
+                        });
+
+                        /* Step 5: After all lines, add "Qualifi\u00e9" status change */
+                        setTimeout(() => {
+                            const lastBadge = callRows[callRows.length - 1]?.querySelector('.call-badge');
+                            if (lastBadge) {
+                                lastBadge.style.transition = 'background 0.3s, color 0.3s';
+                                lastBadge.className = 'call-badge call-badge--qualified';
+                                lastBadge.innerHTML = 'Qualifi\u00e9 &#10003;';
+                            }
+                        }, liveLines.length * 800 + 500);
+                    }, callRows.length * 400 + 300);
+                }, 600);
+            }, 500);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !played) {
+                    played = true;
+                    runAnimation();
+                }
+            });
+        }, { threshold: 0.3 });
+
+        observer.observe(document.querySelector('.agent-mockup'));
+    })();
+    </script>
+<script>
+(function(){
+  try {
+    var pid = sessionStorage.getItem("bojob_prospect");
+    if (pid) {
+      document.querySelectorAll("a[href]").forEach(function(a) {
+        var href = a.getAttribute("href");
+        if (href && href.indexOf("index.html") >= 0 && href.indexOf("?p=") === -1) {
+          a.setAttribute("href", href + "?p=" + encodeURIComponent(pid));
+        }
+      });
+    }
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>

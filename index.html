@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bojob &mdash; Vos assistants IA, pr&ecirc;ts &agrave; travailler</title>
+    <meta name="description" content="Bojob d&eacute;ploie une &eacute;quipe d'agents IA qui automatisent vos t&acirc;ches administratives, comptables, juridiques et commerciales. 24h/24, pour une fraction du co&ucirc;t d'un salari&eacute;.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar__inner">
+            <a href="#" class="navbar__logo">
+                <span class="navbar__logo-text">Bojob</span>
+            </a>
+            <ul class="navbar__links" id="navLinks">
+                <li><a href="#job-analysis">Analyse</a></li>
+                <li><a href="#agents">Agents IA</a></li>
+                <li><a href="#bonus-agents">Tous les agents</a></li>
+                <li><a href="#roi">ROI</a></li>
+                <li><a href="#pricing">Tarifs</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <div class="navbar__right">
+                <a href="tel:0620467856" class="navbar__phone">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.66 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.76.3 1.55.53 2.36.66A2 2 0 0 1 22 16.92z"/></svg>
+                    06 20 46 78 56
+                </a>
+                <a href="#cta" class="btn btn--primary btn--sm">D&eacute;mo gratuite</a>
+            </div>
+            <button class="navbar__burger" id="navBurger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== SECTION 1: HERO — "Bonjour [COMPANY]" ========== -->
+    <section class="hero hero--prospect" id="hero">
+        <div class="container">
+            <div class="hero__inner hero__inner--split">
+                <div class="hero__content">
+                    <a href="#" class="navbar__logo hero__logo-inline">
+                        <span class="navbar__logo-text">Bojob</span>
+                    </a>
+                    <div class="hero__badge" id="heroBadge">Analyse personnalis&eacute;e</div>
+                    <h1 class="hero__title hero__title--personal" id="heroTitle">Bonjour,</h1>
+                    <p class="hero__subtitle hero__subtitle--personal" id="heroSubtitle">Nous avons analys&eacute; votre activit&eacute; et identifi&eacute; comment l'IA peut transformer votre entreprise.</p>
+                    <div class="hero__actions">
+                        <a href="#job-analysis" class="btn btn--primary btn--lg" id="heroCtaAnalysis">Voir notre analyse &rarr;</a>
+                        <a href="#cta" class="btn btn--outline btn--lg">R&eacute;server une d&eacute;mo</a>
+                    </div>
+                </div>
+                <div class="hero__visual hero__visual--video" id="heroVisual">
+                    <!-- HeyGen video OR dashboard mockup injected by JS -->
+                    <div class="hero__dashboard" id="heroDashboard">
+                        <div class="dashboard__header">
+                            <div class="dashboard__dots"><span></span><span></span><span></span></div>
+                            <span class="dashboard__title">Bojob &mdash; Tableau de bord</span>
+                        </div>
+                        <div class="dashboard__body">
+                            <div class="dashboard__agent-row" data-delay="0">
+                                <div class="dashboard__agent-avatar" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);">C</div>
+                                <div class="dashboard__agent-info">
+                                    <span class="dashboard__agent-name">Claire</span>
+                                    <span class="dashboard__agent-task">47 emails trait&eacute;s aujourd'hui</span>
+                                </div>
+                                <span class="dashboard__agent-status dashboard__agent-status--done">Termin&eacute;</span>
+                            </div>
+                            <div class="dashboard__agent-row" data-delay="1">
+                                <div class="dashboard__agent-avatar" style="background: linear-gradient(135deg, #3b82f6, #60a5fa);">T</div>
+                                <div class="dashboard__agent-info">
+                                    <span class="dashboard__agent-name">Thomas</span>
+                                    <span class="dashboard__agent-task">12 factures g&eacute;n&eacute;r&eacute;es</span>
+                                </div>
+                                <span class="dashboard__agent-status dashboard__agent-status--done">Termin&eacute;</span>
+                            </div>
+                            <div class="dashboard__agent-row" data-delay="2">
+                                <div class="dashboard__agent-avatar" style="background: linear-gradient(135deg, #10b981, #34d399);">S</div>
+                                <div class="dashboard__agent-info">
+                                    <span class="dashboard__agent-name">Sophie</span>
+                                    <span class="dashboard__agent-task">3 articles de blog r&eacute;dig&eacute;s</span>
+                                </div>
+                                <span class="dashboard__agent-status dashboard__agent-status--progress">En cours</span>
+                            </div>
+                            <div class="dashboard__agent-row" data-delay="3">
+                                <div class="dashboard__agent-avatar" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">L</div>
+                                <div class="dashboard__agent-info">
+                                    <span class="dashboard__agent-name">Lucas</span>
+                                    <span class="dashboard__agent-task">5 prospects qualifi&eacute;s</span>
+                                </div>
+                                <span class="dashboard__agent-status dashboard__agent-status--done">Termin&eacute;</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 2: JOB ANALYSIS ========== -->
+    <section class="section job-analysis" id="job-analysis">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Analyse de votre offre</span>
+                <h2 class="section-title" id="jobAnalysisTitle">Nous avons analys&eacute; votre offre</h2>
+                <p class="section-subtitle">Voici les t&acirc;ches que l'IA peut prendre en charge</p>
+            </div>
+            <div class="job-listing reveal" id="jobListing">
+                <div class="job-listing__header">
+                    <div class="job-listing__logo">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--brand)" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    </div>
+                    <div class="job-listing__info">
+                        <h3 class="job-listing__company" id="jobCompany">Entreprise</h3>
+                        <p class="job-listing__title" id="jobTitle">Poste</p>
+                    </div>
+                </div>
+                <div class="job-listing__meta">
+                    <span class="job-listing__tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span id="jobCity">France</span></span>
+                    <span class="job-listing__tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg> <span id="jobSalary">-</span></span>
+                </div>
+                <div class="job-listing__tasks" id="jobTasks">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 3: WEBSITE ANALYSIS ========== -->
+    <!-- Section website-analysis retirée -->
+
+    <!-- ========== SECTION 4: DYNAMIC AGENTS ========== -->
+    <section class="section agents" id="agents">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Votre &eacute;quipe IA</span>
+                <h2 class="section-title">Votre &eacute;quipe IA personnalis&eacute;e</h2>
+                <p class="section-subtitle">Ces agents sont sp&eacute;cialis&eacute;s sur les t&acirc;ches de votre offre d'emploi</p>
+            </div>
+            <div class="agents__grid agents__grid--large" id="dynamicAgentsGrid">
+                <!-- Populated by JS from automations[] -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 5: BONUS AGENTS ========== -->
+    <section class="section bonus-agents" id="bonus-agents">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Tous nos agents</span>
+                <h2 class="section-title">Bojob peut aussi automatiser ces fonctions</h2>
+                <p class="section-subtitle">En plus du poste que vous cherchez &agrave; pourvoir, nos agents couvrent toute votre entreprise</p>
+            </div>
+            <div class="agents__grid agents__grid--3x3" id="bonusAgentsGrid">
+
+                <div class="agent-card agent-card--bonus reveal">
+                    <div class="agent-card__glow"></div>
+                    <div class="agent-card__header">
+                        <div class="agent-card__avatar"><img src="assets/avatars/thomas.jpg" alt="Tom" loading="lazy"></div>
+                        <div class="agent-card__status"><span class="agent-card__status-dot"></span>En ligne</div>
+                    </div>
+                    <h3 class="agent-card__name">Tom</h3>
+                    <span class="agent-card__role">T&eacute;l&eacute;phonie &amp; Relation Client</span>
+                    <p class="agent-card__desc">R&eacute;pond aux appels, qualifie les demandes et transf&egrave;re les urgences. Disponible 24h/24.</p>
+                    <a href="agents/tom.html" class="btn btn--outline btn--sm btn--full">Voir les d&eacute;tails &rarr;</a>
+                </div>
+
+                <div class="agent-card agent-card--bonus reveal">
+                    <div class="agent-card__glow"></div>
+                    <div class="agent-card__header">
+                        <div class="agent-card__avatar"><img src="assets/avatars/lucas.jpg" alt="John" loading="lazy"></div>
+                        <div class="agent-card__status"><span class="agent-card__status-dot"></span>En ligne</div>
+                    </div>
+                    <h3 class="agent-card__name">John</h3>
+                    <span class="agent-card__role">Marketing &amp; R&eacute;seaux Sociaux</span>
+                    <p class="agent-card__desc">Cr&eacute;e et programme vos posts, analyse les performances et g&egrave;re votre pr&eacute;sence en ligne.</p>
+                    <a href="agents/john.html" class="btn btn--outline btn--sm btn--full">Voir les d&eacute;tails &rarr;</a>
+                </div>
+
+                <div class="agent-card agent-card--bonus reveal">
+                    <div class="agent-card__glow"></div>
+                    <div class="agent-card__header">
+                        <div class="agent-card__avatar"><img src="assets/avatars/sophie.jpg" alt="Lou" loading="lazy"></div>
+                        <div class="agent-card__status"><span class="agent-card__status-dot"></span>En ligne</div>
+                    </div>
+                    <h3 class="agent-card__name">Lou</h3>
+                    <span class="agent-card__role">SEO &amp; R&eacute;daction Blog</span>
+                    <p class="agent-card__desc">R&eacute;dige des articles optimis&eacute;s SEO, am&eacute;liore votre r&eacute;f&eacute;rencement et g&eacute;n&egrave;re du trafic qualifi&eacute;.</p>
+                    <a href="agents/lou.html" class="btn btn--outline btn--sm btn--full">Voir les d&eacute;tails &rarr;</a>
+                </div>
+
+                <div class="agent-card agent-card--bonus reveal">
+                    <div class="agent-card__glow"></div>
+                    <div class="agent-card__header">
+                        <div class="agent-card__avatar"><img src="assets/avatars/antoine.jpg" alt="Charly" loading="lazy"></div>
+                        <div class="agent-card__status"><span class="agent-card__status-dot"></span>En ligne</div>
+                    </div>
+                    <h3 class="agent-card__name">Charly</h3>
+                    <span class="agent-card__role">Assistant G&eacute;n&eacute;ral (WhatsApp)</span>
+                    <p class="agent-card__desc">Votre assistant personnel sur WhatsApp. R&eacute;pond &agrave; vos questions, g&egrave;re votre agenda et vos rappels.</p>
+                    <a href="agents/charly.html" class="btn btn--outline btn--sm btn--full">Voir les d&eacute;tails &rarr;</a>
+                </div>
+
+                <div class="agent-card agent-card--bonus reveal">
+                    <div class="agent-card__glow"></div>
+                    <div class="agent-card__header">
+                        <div class="agent-card__avatar"><img src="assets/avatars/hugo.jpg" alt="Elio" loading="lazy"></div>
+                        <div class="agent-card__status"><span class="agent-card__status-dot"></span>En ligne</div>
+                    </div>
+                    <h3 class="agent-card__name">Elio</h3>
+                    <span class="agent-card__role">Commercial &amp; Prospection LinkedIn</span>
+                    <p class="agent-card__desc">Identifie vos prospects sur LinkedIn, envoie des messages personnalis&eacute;s et planifie des rendez-vous.</p>
+                    <a href="agents/elio.html" class="btn btn--outline btn--sm btn--full">Voir les d&eacute;tails &rarr;</a>
+                </div>
+
+                <div class="agent-card agent-card--bonus reveal">
+                    <div class="agent-card__glow"></div>
+                    <div class="agent-card__header">
+                        <div class="agent-card__avatar"><img src="assets/avatars/marie.jpg" alt="Manue" loading="lazy"></div>
+                        <div class="agent-card__status"><span class="agent-card__status-dot"></span>En ligne</div>
+                    </div>
+                    <h3 class="agent-card__name">Manue</h3>
+                    <span class="agent-card__role">Comptabilit&eacute; &amp; Finances</span>
+                    <p class="agent-card__desc">G&egrave;re votre facturation, rapprochements bancaires et d&eacute;clarations fiscales automatis&eacute;es.</p>
+                    <a href="agents/manue.html" class="btn btn--outline btn--sm btn--full">Voir les d&eacute;tails &rarr;</a>
+                </div>
+
+                <div class="agent-card agent-card--bonus reveal">
+                    <div class="agent-card__glow"></div>
+                    <div class="agent-card__header">
+                        <div class="agent-card__avatar"><img src="assets/avatars/julie.jpg" alt="Julia" loading="lazy"></div>
+                        <div class="agent-card__status"><span class="agent-card__status-dot"></span>En ligne</div>
+                    </div>
+                    <h3 class="agent-card__name">Julia</h3>
+                    <span class="agent-card__role">Juridique &amp; Conformit&eacute;</span>
+                    <p class="agent-card__desc">V&eacute;rifie vos contrats, assure la conformit&eacute; RGPD et r&eacute;dige vos documents l&eacute;gaux.</p>
+                    <a href="agents/julia.html" class="btn btn--outline btn--sm btn--full">Voir les d&eacute;tails &rarr;</a>
+                </div>
+
+                <div class="agent-card agent-card--bonus reveal">
+                    <div class="agent-card__glow"></div>
+                    <div class="agent-card__header">
+                        <div class="agent-card__avatar"><img src="assets/avatars/nicolas.jpg" alt="Rony" loading="lazy"></div>
+                        <div class="agent-card__status"><span class="agent-card__status-dot"></span>En ligne</div>
+                    </div>
+                    <h3 class="agent-card__name">Rony</h3>
+                    <span class="agent-card__role">Recrutement &amp; RH</span>
+                    <p class="agent-card__desc">Trie les candidatures, pr&eacute;-qualifie les profils et planifie les entretiens automatiquement.</p>
+                    <a href="agents/rony.html" class="btn btn--outline btn--sm btn--full">Voir les d&eacute;tails &rarr;</a>
+                </div>
+
+                <div class="agent-card agent-card--bonus reveal">
+                    <div class="agent-card__glow"></div>
+                    <div class="agent-card__header">
+                        <div class="agent-card__avatar"><img src="assets/avatars/camille.jpg" alt="Mickael" loading="lazy"></div>
+                        <div class="agent-card__status"><span class="agent-card__status-dot"></span>En ligne</div>
+                    </div>
+                    <h3 class="agent-card__name">Mickael</h3>
+                    <span class="agent-card__role">Service Client (Chatbot)</span>
+                    <p class="agent-card__desc">Int&eacute;gr&eacute; sur votre site, r&eacute;pond aux questions fr&eacute;quentes et convertit vos visiteurs en clients.</p>
+                    <a href="agents/mickael.html" class="btn btn--outline btn--sm btn--full">Voir les d&eacute;tails &rarr;</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 5b: LIVE DEMOS ========== -->
+    <section class="section" id="live-demos" style="display:none;">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Livrables g&eacute;n&eacute;r&eacute;s par l'IA</span>
+                <h2 class="section-title">Ce que nos agents ont d&eacute;j&agrave; cr&eacute;&eacute; pour <strong id="demosCompanyName">vous</strong></h2>
+                <p class="section-subtitle">Chaque livrable ci-dessous a &eacute;t&eacute; g&eacute;n&eacute;r&eacute; automatiquement en moins de 2 minutes</p>
+            </div>
+
+            <!-- Demo tabs -->
+            <div class="reveal" style="display:flex;gap:8px;justify-content:center;margin-bottom:32px;flex-wrap:wrap;">
+                <button class="demo-tab active" data-demo="instagram" style="padding:10px 24px;border-radius:100px;font-size:0.85rem;font-weight:600;border:1px solid rgba(255,255,255,0.1);background:rgba(232,119,58,0.15);color:#e8773a;cursor:pointer;transition:all 0.2s;">&#128248; Instagram</button>
+                <button class="demo-tab" data-demo="linkedin" style="padding:10px 24px;border-radius:100px;font-size:0.85rem;font-weight:600;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:#a8a29e;cursor:pointer;transition:all 0.2s;">&#128188; LinkedIn</button>
+                <button class="demo-tab" data-demo="seo" style="padding:10px 24px;border-radius:100px;font-size:0.85rem;font-weight:600;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:#a8a29e;cursor:pointer;transition:all 0.2s;">&#128221; Article SEO</button>
+                <button class="demo-tab" data-demo="chatbot" style="padding:10px 24px;border-radius:100px;font-size:0.85rem;font-weight:600;border:1px solid rgba(255,255,255,0.1);background:rgba(255,255,255,0.03);color:#a8a29e;cursor:pointer;transition:all 0.2s;">&#129302; Chatbot</button>
+            </div>
+
+            <!-- Demo frames -->
+            <div class="reveal">
+                <!-- Instagram -->
+                <div class="demo-frame" id="demo-instagram" style="background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:20px;overflow:hidden;position:relative;">
+                    <div style="position:absolute;inset:-1px;border-radius:20px;padding:1px;background:linear-gradient(135deg,#e8773a,transparent 40%,transparent 60%,#8b5cf6);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2;"></div>
+                    <div style="display:flex;align-items:center;gap:8px;padding:12px 16px;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.06);">
+                        <div style="width:10px;height:10px;border-radius:50%;background:#ef4444;"></div>
+                        <div style="width:10px;height:10px;border-radius:50%;background:#f59e0b;"></div>
+                        <div style="width:10px;height:10px;border-radius:50%;background:#22c55e;"></div>
+                        <span style="margin-left:12px;font-size:0.75rem;color:#78716c;font-weight:500;">instagram.com &mdash; G&eacute;n&eacute;r&eacute; par <strong style="color:#e8773a;">John</strong></span>
+                    </div>
+                    <iframe class="demo-iframe" data-src="demo/instagram/" style="width:100%;height:700px;border:none;background:#000;" loading="lazy"></iframe>
+                </div>
+
+                <!-- LinkedIn -->
+                <div class="demo-frame" id="demo-linkedin" style="display:none;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:20px;overflow:hidden;position:relative;">
+                    <div style="position:absolute;inset:-1px;border-radius:20px;padding:1px;background:linear-gradient(135deg,#0a66c2,transparent 40%,transparent 60%,#e8773a);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2;"></div>
+                    <div style="display:flex;align-items:center;gap:8px;padding:12px 16px;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.06);">
+                        <div style="width:10px;height:10px;border-radius:50%;background:#ef4444;"></div>
+                        <div style="width:10px;height:10px;border-radius:50%;background:#f59e0b;"></div>
+                        <div style="width:10px;height:10px;border-radius:50%;background:#22c55e;"></div>
+                        <span style="margin-left:12px;font-size:0.75rem;color:#78716c;font-weight:500;">linkedin.com &mdash; G&eacute;n&eacute;r&eacute; par <strong style="color:#e8773a;">John</strong></span>
+                    </div>
+                    <iframe class="demo-iframe" data-src="demo/linkedin/" style="width:100%;height:700px;border:none;background:#000;" loading="lazy"></iframe>
+                </div>
+
+                <!-- SEO Article -->
+                <div class="demo-frame" id="demo-seo" style="display:none;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:20px;overflow:hidden;position:relative;">
+                    <div style="position:absolute;inset:-1px;border-radius:20px;padding:1px;background:linear-gradient(135deg,#10b981,transparent 40%,transparent 60%,#e8773a);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2;"></div>
+                    <div style="display:flex;align-items:center;gap:8px;padding:12px 16px;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.06);">
+                        <div style="width:10px;height:10px;border-radius:50%;background:#ef4444;"></div>
+                        <div style="width:10px;height:10px;border-radius:50%;background:#f59e0b;"></div>
+                        <div style="width:10px;height:10px;border-radius:50%;background:#22c55e;"></div>
+                        <span style="margin-left:12px;font-size:0.75rem;color:#78716c;font-weight:500;">blog SEO &mdash; G&eacute;n&eacute;r&eacute; par <strong style="color:#e8773a;">Lou</strong></span>
+                    </div>
+                    <iframe class="demo-iframe" data-src="demo/seo/" style="width:100%;height:700px;border:none;background:#060403;" loading="lazy"></iframe>
+                </div>
+
+                <!-- Chatbot -->
+                <div class="demo-frame" id="demo-chatbot" style="display:none;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.08);border-radius:20px;overflow:hidden;position:relative;">
+                    <div style="position:absolute;inset:-1px;border-radius:20px;padding:1px;background:linear-gradient(135deg,#ec4899,transparent 40%,transparent 60%,#e8773a);-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:2;"></div>
+                    <div style="display:flex;align-items:center;gap:8px;padding:12px 16px;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.06);">
+                        <div style="width:10px;height:10px;border-radius:50%;background:#ef4444;"></div>
+                        <div style="width:10px;height:10px;border-radius:50%;background:#f59e0b;"></div>
+                        <div style="width:10px;height:10px;border-radius:50%;background:#22c55e;"></div>
+                        <span style="margin-left:12px;font-size:0.75rem;color:#78716c;font-weight:500;">chatbot &mdash; G&eacute;n&eacute;r&eacute; par <strong style="color:#e8773a;">Mickael</strong></span>
+                    </div>
+                    <iframe class="demo-iframe" data-src="demo/chatbot/" style="width:100%;height:700px;border:none;background:#060403;" loading="lazy"></iframe>
+                </div>
+            </div>
+
+            <div style="text-align:center; margin-top:24px;">
+                <a href="#cta" class="btn btn--primary btn--lg" style="display:inline-flex;align-items:center;gap:8px;">
+                    Je veux la m&ecirc;me chose pour mon entreprise &rarr;
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 6: ROI ========== -->
+    <section class="section roi" id="roi">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Retour sur investissement</span>
+                <h2 class="section-title" id="roiTitle">L'&eacute;conomie concr&egrave;te pour votre entreprise</h2>
+            </div>
+            <div class="roi__comparison reveal">
+                <div class="roi-card roi-card--recruit">
+                    <div class="roi-card__label">Recruter</div>
+                    <h3 class="roi-card__job" id="roiJobTitle">un(e) employ&eacute;(e)</h3>
+                    <div class="roi-card__lines">
+                        <div class="roi-card__line"><span>Salaire brut annuel</span><span id="roiSalaryBrut">-</span></div>
+                        <div class="roi-card__line"><span>Charges patronales (~45%)</span><span id="roiCharges">-</span></div>
+                        <div class="roi-card__line"><span>Recrutement (cabinet, annonces)</span><span>5 000 &euro;</span></div>
+                        <div class="roi-card__line"><span>Formation &amp; int&eacute;gration</span><span>3 000 &euro;</span></div>
+                    </div>
+                    <div class="roi-card__total">
+                        <span>Co&ucirc;t total annuel</span>
+                        <span class="roi-card__amount roi-card__amount--red" id="roiTotalRecruit">-</span>
+                    </div>
+                </div>
+                <div class="roi__vs">VS</div>
+                <div class="roi-card roi-card--bojob">
+                    <div class="roi-card__label">Agents Bojob</div>
+                    <h3 class="roi-card__job">&Eacute;quipe IA compl&egrave;te</h3>
+                    <div class="roi-card__lines">
+                        <div class="roi-card__line"><span>Abonnement Pro mensuel</span><span>219,90 &euro;</span></div>
+                        <div class="roi-card__line"><span>&times; 12 mois</span><span id="roiBojobAnnual">2 638,80 &euro;</span></div>
+                        <div class="roi-card__line"><span>Recrutement</span><span class="text-gradient">0 &euro;</span></div>
+                        <div class="roi-card__line"><span>Formation</span><span class="text-gradient">0 &euro;</span></div>
+                    </div>
+                    <div class="roi-card__total">
+                        <span>Co&ucirc;t total annuel</span>
+                        <span class="roi-card__amount roi-card__amount--green">2 638,80 &euro;</span>
+                    </div>
+                </div>
+            </div>
+            <div class="roi__banner reveal" id="roiBanner">
+                <span class="roi__banner-label">&Eacute;conomie annuelle</span>
+                <span class="roi__banner-amount" id="roiSavingAmount">-</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 7: INTEGRATIONS ========== -->
+    <section class="section integrations" id="integrations">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Int&eacute;grations</span>
+                <h2 class="section-title">Connect&eacute; &agrave; vos outils</h2>
+                <p class="section-subtitle">Bojob s'int&egrave;gre avec les logiciels que vous utilisez d&eacute;j&agrave;</p>
+            </div>
+            <div class="integrations__grid reveal">
+                <div class="integration-card"><img src="https://cdn.simpleicons.org/google/4285F4" alt="Google Workspace" loading="lazy"><span>Google Workspace</span></div>
+                <div class="integration-card"><img src="https://img.icons8.com/fluency/240/microsoft-365.png" alt="Microsoft 365" loading="lazy"><span>Microsoft 365</span></div>
+                <div class="integration-card"><img src="https://img.icons8.com/color/240/slack-new.png" alt="Slack" loading="lazy"><span>Slack</span></div>
+                <div class="integration-card"><img src="https://img.icons8.com/color/240/notion--v1.png" alt="Notion" loading="lazy"><span>Notion</span></div>
+                <div class="integration-card"><img src="https://cdn.simpleicons.org/hubspot/FF7A59" alt="HubSpot" loading="lazy"><span>HubSpot</span></div>
+                <div class="integration-card"><img src="https://img.icons8.com/color/240/wordpress.png" alt="WordPress" loading="lazy"><span>WordPress</span></div>
+                <div class="integration-card"><img src="https://img.icons8.com/color/240/stripe.png" alt="Stripe" loading="lazy"><span>Stripe</span></div>
+                <div class="integration-card"><img src="https://img.icons8.com/color/240/whatsapp--v1.png" alt="WhatsApp" loading="lazy"><span>WhatsApp</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 8: PRICING ========== -->
+    <section class="section pricing" id="pricing">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Tarifs</span>
+                <h2 class="section-title">Des forfaits adapt&eacute;s &agrave; votre entreprise</h2>
+                <p class="section-subtitle">Sans engagement. D&eacute;marrez en quelques minutes.</p>
+            </div>
+            <div class="pricing__grid reveal">
+                <div class="pricing-card">
+                    <h3 class="pricing-card__name">Essentiel</h3>
+                    <div class="pricing-card__price"><span class="pricing-card__amount">169,90</span><span class="pricing-card__period">&euro;/mois</span></div>
+                    <p class="pricing-card__desc">Id&eacute;al pour d&eacute;marrer l'automatisation</p>
+                    <ul class="pricing-card__features">
+                        <li>3 agents IA actifs</li>
+                        <li>1 000 t&acirc;ches/mois</li>
+                        <li>Int&eacute;grations de base</li>
+                        <li>Support email</li>
+                    </ul>
+                    <a href="#cta" class="btn btn--outline btn--lg btn--full">Choisir Essentiel</a>
+                </div>
+                <div class="pricing-card pricing-card--popular">
+                    <div class="pricing-card__badge">Populaire</div>
+                    <h3 class="pricing-card__name">Pro</h3>
+                    <div class="pricing-card__price"><span class="pricing-card__amount">219,90</span><span class="pricing-card__period">&euro;/mois</span></div>
+                    <p class="pricing-card__desc">Pour les entreprises en croissance</p>
+                    <ul class="pricing-card__features">
+                        <li>9 agents IA actifs</li>
+                        <li>T&acirc;ches illimit&eacute;es</li>
+                        <li>Toutes les int&eacute;grations</li>
+                        <li>Support prioritaire</li>
+                        <li>Tableau de bord avanc&eacute;</li>
+                    </ul>
+                    <a href="#cta" class="btn btn--primary btn--lg btn--full">Choisir Pro</a>
+                </div>
+                <div class="pricing-card">
+                    <h3 class="pricing-card__name">Business+</h3>
+                    <div class="pricing-card__price"><span class="pricing-card__amount">Sur devis</span></div>
+                    <p class="pricing-card__desc">Solutions sur mesure</p>
+                    <ul class="pricing-card__features">
+                        <li>Agents personnalis&eacute;s</li>
+                        <li>Int&eacute;grations custom</li>
+                        <li>Account manager d&eacute;di&eacute;</li>
+                        <li>SLA garanti</li>
+                        <li>Formation &eacute;quipe</li>
+                    </ul>
+                    <a href="#cta" class="btn btn--outline btn--lg btn--full">Nous contacter</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: TESTIMONIALS (retirée) -->
+
+    <!-- ========== SECTION 10: FAQ ========== -->
+    <section class="section faq" id="faq">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">FAQ</span>
+                <h2 class="section-title">Questions fr&eacute;quentes</h2>
+            </div>
+            <div class="faq__list reveal">
+                <div class="faq-item">
+                    <button class="faq-item__question" aria-expanded="false">
+                        <span>Comment fonctionne Bojob ?</span>
+                        <svg class="faq-item__chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-item__answer"><p>Bojob d&eacute;ploie des agents IA sp&eacute;cialis&eacute;s qui ex&eacute;cutent vos t&acirc;ches r&eacute;p&eacute;titives 24h/24. Chaque agent est form&eacute; sur un domaine pr&eacute;cis : comptabilit&eacute;, RH, marketing, juridique, etc.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-item__question" aria-expanded="false">
+                        <span>Est-ce que les agents remplacent vraiment un salari&eacute; ?</span>
+                        <svg class="faq-item__chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-item__answer"><p>Les agents automatisent les t&acirc;ches r&eacute;p&eacute;titives et chronophages. Ils ne remplacent pas le jugement humain mais lib&egrave;rent 70-85% du temps de travail sur les t&acirc;ches concern&eacute;es.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-item__question" aria-expanded="false">
+                        <span>Combien de temps pour la mise en place ?</span>
+                        <svg class="faq-item__chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-item__answer"><p>La mise en place prend 24 &agrave; 48 heures. Nos &eacute;quipes configurent les agents selon vos besoins et les connectent &agrave; vos outils existants.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-item__question" aria-expanded="false">
+                        <span>Mes donn&eacute;es sont-elles s&eacute;curis&eacute;es ?</span>
+                        <svg class="faq-item__chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-item__answer"><p>Oui. Toutes les donn&eacute;es sont chiffr&eacute;es, h&eacute;berg&eacute;es en Europe et conformes au RGPD. Aucune donn&eacute;e n'est utilis&eacute;e pour entra&icirc;ner des mod&egrave;les tiers.</p></div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-item__question" aria-expanded="false">
+                        <span>Puis-je annuler &agrave; tout moment ?</span>
+                        <svg class="faq-item__chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="faq-item__answer"><p>Oui, sans engagement. Vous pouvez annuler votre abonnement &agrave; tout moment depuis votre espace client.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 10: CTA FORM ========== -->
+    <section class="section cta" id="cta">
+        <div class="container">
+            <div class="cta__inner reveal">
+                <h2 class="cta__title" id="ctaTitle">Pr&ecirc;t &agrave; transformer votre entreprise ?</h2>
+                <p class="cta__subtitle">Demandez votre d&eacute;mo personnalis&eacute;e gratuite</p>
+                <form class="cta__form" id="ctaForm">
+                    <div class="cta__form-row">
+                        <input type="text" name="name" placeholder="Votre nom" required>
+                        <input type="email" name="email" placeholder="Votre email" required>
+                        <input type="tel" name="phone" placeholder="Votre t&eacute;l&eacute;phone" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--lg">Demander ma d&eacute;mo gratuite &rarr;</button>
+                </form>
+                <div class="cta__success" id="formSuccess">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00b894" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                    <h3>Merci !</h3>
+                    <p>Nous avons re&ccedil;u votre demande. Un conseiller vous contactera sous 24h.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SECTION 11: FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <div class="footer__brand">
+                    <span class="navbar__logo-text">Bojob</span>
+                    <p class="footer__tagline">Vos assistants IA, pr&ecirc;ts &agrave; travailler.</p>
+                </div>
+                <div class="footer__links">
+                    <div class="footer__col">
+                        <h4>Produit</h4>
+                        <a href="#agents">Agents IA</a>
+                        <a href="#integrations">Int&eacute;grations</a>
+                        <a href="#pricing">Tarifs</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4>Entreprise</h4>
+                        <a href="#">&Agrave; propos</a>
+                        <a href="#">Blog</a>
+                        <a href="#">Carri&egrave;res</a>
+                    </div>
+                    <div class="footer__col">
+                        <h4>L&eacute;gal</h4>
+                        <a href="#">CGV</a>
+                        <a href="#">Confidentialit&eacute;</a>
+                        <a href="#">Mentions l&eacute;gales</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer__bottom">
+                <p>&copy; 2025 Bojob. Tous droits r&eacute;serv&eacute;s.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== DEMO MODAL ========== -->
+    <div class="demo-modal" id="demoModal">
+        <div class="demo-modal__backdrop"></div>
+        <div class="demo-modal__content">
+            <button class="demo-modal__close" id="demoModalClose">&times;</button>
+            <h3 class="demo-modal__title" id="demoModalTitle">Test en direct</h3>
+            <p class="demo-modal__subtitle" id="demoModalSubtitle"></p>
+            <div class="demo-modal__body" id="demoModalBody"></div>
+        </div>
+    </div>
+
+    <!-- ========== CHAT BUBBLE ========== -->
+    <div class="chat-bubble" id="chatBubble">
+        <button class="chat-bubble__btn" id="chatBubbleBtn">
+            <span class="chat-bubble__initials">IA</span>
+        </button>
+        <div class="chat-panel" id="chatPanel">
+            <div class="chat-panel__header">
+                <span class="chat-panel__title">Assistant Bojob</span>
+                <button class="chat-panel__close" id="chatPanelClose">&times;</button>
+            </div>
+            <div class="chat-panel__messages" id="chatMessages">
+                <div class="chat-msg chat-msg--bot">Bonjour ! Je suis l'assistant Bojob. Comment puis-je vous aider ?</div>
+            </div>
+            <div class="chat-panel__input">
+                <input type="text" id="chatInput" placeholder="Posez votre question...">
+                <button id="chatSend">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FALLBACK SEARCH (no ?p=) ========== -->
+    <div class="fallback-search" id="fallbackSearch" style="display:none;">
+        <div class="fallback-search__inner">
+            <h2>Entrez le nom de votre entreprise</h2>
+            <p>D&eacute;couvrez comment l'IA peut transformer votre activit&eacute;</p>
+            <div class="fallback-search__bar">
+                <input type="text" id="fallbackInput" placeholder="Ex: Boulangerie Dupont, Cabinet Martin...">
+                <button class="btn btn--primary btn--lg" id="fallbackBtn">Analyser &rarr;</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mickael &mdash; Service Client (Chatbot) | Bojob</title>
+    <meta name="description" content="Mickael est un chatbot IA int&eacute;gr&eacute; &agrave; votre site web. Il r&eacute;pond aux questions, guide vos visiteurs et convertit les prospects.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/agents.css">
+    <style>
+        :root {
+            --agent-color: #ec4899;
+            --agent-color-alpha: rgba(236,72,153,0.15);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== NAVBAR ========== -->
+    <nav class="navbar" id="navbar">
+        <div class="container navbar__inner">
+            <a href="../index.html" class="navbar__logo"><span class="navbar__logo-text">Bojob</span></a>
+            <ul class="navbar__links" id="navLinks">
+                <li><a href="../index.html#agents">Agents IA</a></li>
+                <li><a href="../index.html#pricing">Tarifs</a></li>
+                <li><a href="../index.html#faq">FAQ</a></li>
+            </ul>
+            <div class="navbar__right">
+                <a href="tel:0620467856" class="navbar__phone">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.66 2.36a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.76.3 1.55.53 2.36.66A2 2 0 0 1 22 16.92z"/></svg>
+                    06 20 46 78 56
+                </a>
+                <a href="../index.html#cta" class="btn btn--primary btn--sm">D&eacute;mo gratuite</a>
+            </div>
+            <button class="navbar__burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <!-- ========== HERO ========== -->
+    <section class="agent-hero">
+        <div class="container">
+            <div class="agent-hero__inner">
+                <div class="agent-hero__avatar-wrap">
+                    <div class="agent-hero__avatar-glow"></div>
+                    <img src="../assets/avatars/camille.jpg" alt="Mickael" class="agent-hero__avatar">
+                </div>
+                <div class="agent-hero__badge"><span class="agent-hero__badge-dot"></span>Agent en ligne</div>
+                <h1 class="agent-hero__title">D&eacute;couvrez Mickael</h1>
+                <p class="agent-hero__role">Service Client (Chatbot)</p>
+                <p class="agent-hero__desc">Mickael est un chatbot IA int&eacute;gr&eacute; directement sur votre site web. Il r&eacute;pond aux questions fr&eacute;quentes, guide vos visiteurs et convertit les prospects en clients, 24h/24.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROCESS DIAGRAM ========== -->
+    <section class="section agent-process">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Processus</span>
+                <h2 class="section-title">Comment Mickael travaille</h2>
+            </div>
+            <div class="process-diagram">
+                <div class="process-step">
+                    <div class="process-step__icon">&#10067;</div>
+                    <div class="process-step__title">Question client</div>
+                    <div class="process-step__desc">Un visiteur pose une question sur votre site</div>
+                </div>
+                <div class="process-arrow"><div class="process-arrow__line"></div></div>
+                <div class="process-step">
+                    <div class="process-step__icon">&#129504;</div>
+                    <div class="process-step__title">Mickael analyse</div>
+                    <div class="process-step__desc">Comprend l'intention et le contexte</div>
+                </div>
+                <div class="process-arrow"><div class="process-arrow__line"></div></div>
+                <div class="process-step">
+                    <div class="process-step__icon">&#128218;</div>
+                    <div class="process-step__title">Recherche base</div>
+                    <div class="process-step__desc">Consulte votre base de connaissances</div>
+                </div>
+                <div class="process-arrow"><div class="process-arrow__line"></div></div>
+                <div class="process-step">
+                    <div class="process-step__icon">&#128172;</div>
+                    <div class="process-step__title">R&eacute;ponse</div>
+                    <div class="process-step__desc">R&eacute;pond pr&eacute;cis&eacute;ment au client</div>
+                </div>
+                <div class="process-arrow"><div class="process-arrow__line"></div></div>
+                <div class="process-step">
+                    <div class="process-step__icon">&#128101;</div>
+                    <div class="process-step__title">Escalade si besoin</div>
+                    <div class="process-step__desc">Transf&egrave;re &agrave; un humain si n&eacute;cessaire</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== RESULT MOCKUP ========== -->
+    <section class="section agent-mockup">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">R&eacute;sultat</span>
+                <h2 class="section-title">R&eacute;sultat concret</h2>
+            </div>
+            <!-- Chatbot Live Demo -->
+            <div class="mockup-container" style="padding:0; overflow:hidden;">
+                <div class="mockup-window">
+                    <div class="mockup-window__bar">
+                        <div class="mockup-window__dot mockup-window__dot--red"></div>
+                        <div class="mockup-window__dot mockup-window__dot--yellow"></div>
+                        <div class="mockup-window__dot mockup-window__dot--green"></div>
+                        <span class="mockup-window__title">Chatbot AVEX Avocats &mdash; G&eacute;n&eacute;r&eacute; par Mickael</span>
+                    </div>
+                    <div class="mockup-window__body" style="padding:0; background:#060403;">
+                        <iframe src="../demo/chatbot/" style="width:100%; height:650px; border:none; border-radius:0 0 12px 12px;" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align:center; margin-top:20px;">
+                <a href="../demo/chatbot/" target="_blank" class="btn btn--primary btn--lg" style="display:inline-flex; align-items:center; gap:8px;">
+                    Tester le chatbot en plein &eacute;cran &rarr;
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURES ========== -->
+    <section class="section agent-features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Fonctionnalit&eacute;s</span>
+                <h2 class="section-title">Ce que Mickael fait pour vous</h2>
+            </div>
+            <div class="agent-features__grid">
+                <div class="agent-feature-item active">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+                        <span class="agent-feature-item__label">Chatbot intelligent int&eacute;gr&eacute; &agrave; votre site</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Mickael s'int&egrave;gre en une ligne de code sur votre site. Design personnalisable aux couleurs de votre marque.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+                        <span class="agent-feature-item__label">R&eacute;ponses bas&eacute;es sur votre base de connaissances</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Mickael apprend de vos FAQ, documentation et proc&eacute;dures internes pour fournir des r&eacute;ponses pr&eacute;cises et contextuelles.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+                        <span class="agent-feature-item__label">Escalade intelligente vers un humain</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Si Mickael ne peut pas r&eacute;soudre le probl&egrave;me, il transf&egrave;re la conversation &agrave; un humain avec tout le contexte de l'&eacute;change.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                        <span class="agent-feature-item__label">Support multilingue automatique</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Mickael d&eacute;tecte la langue du visiteur et r&eacute;pond automatiquement dans sa langue. Support dans plus de 50 langues.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+                        <span class="agent-feature-item__label">Design enti&egrave;rement personnalisable</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Couleurs, avatar, ton de voix, position sur la page : personnalisez chaque aspect de Mickael pour qu'il s'int&egrave;gre parfaitement &agrave; votre site.</p></div>
+                </div>
+                <div class="agent-feature-item">
+                    <button class="agent-feature-item__header">
+                        <div class="agent-feature-item__icon"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+                        <span class="agent-feature-item__label">Disponible 24/7 sans interruption</span>
+                        <svg class="agent-feature-item__chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                    </button>
+                    <div class="agent-feature-item__body"><p class="agent-feature-item__content">Mickael ne dort jamais. Vos clients obtiennent une r&eacute;ponse instantan&eacute;e &agrave; toute heure, m&ecirc;me le dimanche &agrave; 3h du matin.</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW IT WORKS ========== -->
+    <section class="section agent-how">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">Mise en place</span>
+                <h2 class="section-title">Comment &ccedil;a marche ?</h2>
+            </div>
+            <div class="agent-how__steps">
+                <div class="agent-step">
+                    <div class="agent-step__number">1</div>
+                    <h3 class="agent-step__title">Connectez</h3>
+                    <p class="agent-step__desc">Int&eacute;grez Mickael sur votre site web avec une seule ligne de code JavaScript.</p>
+                </div>
+                <div class="agent-step">
+                    <div class="agent-step__number">2</div>
+                    <h3 class="agent-step__title">Configurez</h3>
+                    <p class="agent-step__desc">Alimentez sa base de connaissances avec vos FAQ, votre doc et vos proc&eacute;dures.</p>
+                </div>
+                <div class="agent-step">
+                    <div class="agent-step__number">3</div>
+                    <h3 class="agent-step__title">Automatisez</h3>
+                    <p class="agent-step__desc">Mickael r&eacute;pond &agrave; vos visiteurs 24/7. Votre satisfaction client explose.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CTA ========== -->
+    <section class="section agent-cta">
+        <div class="container">
+            <div class="agent-cta__inner">
+                <h2 class="agent-cta__title">Pr&ecirc;t &agrave; transformer votre service client ?</h2>
+                <p class="agent-cta__subtitle">Essayez Mickael gratuitement et offrez un support 24/7 &agrave; vos clients.</p>
+                <a href="../index.html#cta" class="btn btn--primary btn--lg btn--agent">Essayer Mickael gratuitement &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== OTHER AGENTS ========== -->
+    <section class="section agent-others">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-label">L'&eacute;quipe</span>
+                <h2 class="section-title">D&eacute;couvrez les autres agents</h2>
+            </div>
+            <div class="agent-others__grid">
+                <a href="tom.html" class="agent-others__card"><img src="../assets/avatars/thomas.jpg" alt="Tom" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Tom</span><span class="agent-others__card-role">T&eacute;l&eacute;phonie</span></div></a>
+                <a href="john.html" class="agent-others__card"><img src="../assets/avatars/lucas.jpg" alt="John" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">John</span><span class="agent-others__card-role">Marketing</span></div></a>
+                <a href="lou.html" class="agent-others__card"><img src="../assets/avatars/sophie.jpg" alt="Lou" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Lou</span><span class="agent-others__card-role">SEO</span></div></a>
+                <a href="charly.html" class="agent-others__card"><img src="../assets/avatars/antoine.jpg" alt="Charly" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Charly</span><span class="agent-others__card-role">Assistant</span></div></a>
+                <a href="elio.html" class="agent-others__card"><img src="../assets/avatars/hugo.jpg" alt="Elio" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Elio</span><span class="agent-others__card-role">Commercial</span></div></a>
+                <a href="manue.html" class="agent-others__card"><img src="../assets/avatars/marie.jpg" alt="Manue" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Manue</span><span class="agent-others__card-role">Comptabilit&eacute;</span></div></a>
+                <a href="julia.html" class="agent-others__card"><img src="../assets/avatars/julie.jpg" alt="Julia" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Julia</span><span class="agent-others__card-role">Juridique</span></div></a>
+                <a href="rony.html" class="agent-others__card"><img src="../assets/avatars/nicolas.jpg" alt="Rony" class="agent-others__card-avatar"><div class="agent-others__card-info"><span class="agent-others__card-name">Rony</span><span class="agent-others__card-role">RH</span></div></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__inner">
+                <div class="footer__brand"><span class="navbar__logo-text">Bojob</span><p class="footer__tagline">Vos assistants IA, pr&ecirc;ts &agrave; travailler.</p></div>
+                <div class="footer__links">
+                    <div class="footer__col"><h4>Produit</h4><a href="../index.html#agents">Agents IA</a><a href="../index.html#integrations">Int&eacute;grations</a><a href="../index.html#pricing">Tarifs</a></div>
+                    <div class="footer__col"><h4>Entreprise</h4><a href="#">&Agrave; propos</a><a href="#">Blog</a><a href="#">Carri&egrave;res</a></div>
+                    <div class="footer__col"><h4>L&eacute;gal</h4><a href="#">CGV</a><a href="#">Confidentialit&eacute;</a><a href="#">Mentions l&eacute;gales</a></div>
+                </div>
+            </div>
+            <div class="footer__bottom"><p>&copy; 2025 Bojob. Tous droits r&eacute;serv&eacute;s.</p></div>
+        </div>
+    </footer>
+
+    <script>
+    window.addEventListener('scroll', () => { document.getElementById('navbar').classList.toggle('navbar--scrolled', window.scrollY > 40); });
+    document.getElementById('navBurger')?.addEventListener('click', () => { document.getElementById('navLinks').classList.toggle('navbar__links--open'); });
+    document.querySelectorAll('.agent-feature-item__header').forEach(btn => {
+        btn.addEventListener('click', () => { const item = btn.closest('.agent-feature-item'); const isActive = item.classList.contains('active'); document.querySelectorAll('.agent-feature-item').forEach(i => i.classList.remove('active')); if (!isActive) item.classList.add('active'); });
+    });
+
+    /* ========== MICKAEL ANIMATION ========== */
+    (function() {
+        let played = false;
+
+        const chatMessages = [
+            { type: 'client', text: 'Bonjour, je n\'arrive pas \u00e0 acc\u00e9der \u00e0 mon compte' },
+            { type: 'agent', text: 'Bonjour ! Je suis d\u00e9sol\u00e9 pour ce d\u00e9sagr\u00e9ment. Je vais vous aider \u00e0 r\u00e9soudre ce probl\u00e8me. Pouvez-vous me donner l\'adresse email associ\u00e9e \u00e0 votre compte ?' },
+            { type: 'client', text: 'jean@example.com' },
+            { type: 'agent', html: 'J\'ai trouv\u00e9 votre compte associ\u00e9 \u00e0 jean@example.com.<br><br>Je vous envoie un lien de r\u00e9initialisation de mot de passe par email.<br><br>\u2705 <strong>Email envoy\u00e9 !</strong> V\u00e9rifiez votre bo\u00eete de r\u00e9ception (et vos spams). Le lien est valable 24h.' },
+            { type: 'client', text: 'Super, merci beaucoup ! C\'est rapide' },
+            { type: 'agent', text: 'Avec plaisir ! N\'h\u00e9sitez pas si vous avez d\'autres questions. Je suis disponible 24h/24 \ud83d\ude0a' }
+        ];
+
+        function typewriter(el, text, speed, cb) {
+            let i = 0;
+            const cursor = document.createElement('span');
+            cursor.className = 'typewriter-cursor';
+            el.appendChild(cursor);
+            const iv = setInterval(() => {
+                if (i < text.length) {
+                    el.insertBefore(document.createTextNode(text[i]), cursor);
+                    i++;
+                } else {
+                    clearInterval(iv);
+                    cursor.remove();
+                    if (cb) cb();
+                }
+            }, speed);
+        }
+
+        function addTypingIndicator(container) {
+            const ti = document.createElement('div');
+            ti.className = 'typing-indicator';
+            ti.style.alignSelf = 'flex-end';
+            ti.innerHTML = '<div class="typing-indicator__dot"></div><div class="typing-indicator__dot"></div><div class="typing-indicator__dot"></div>';
+            container.appendChild(ti);
+            container.scrollTop = container.scrollHeight;
+            return ti;
+        }
+
+        function runAnimation() {
+            const messagesContainer = document.querySelector('.chat-widget__messages');
+            const satisfaction = document.querySelector('.chat-widget__satisfaction');
+            const starsEl = document.querySelector('.chat-widget__stars');
+
+            /* Clear messages and hide satisfaction */
+            messagesContainer.innerHTML = '';
+            satisfaction.style.opacity = '0'; satisfaction.style.transition = 'opacity 0.5s';
+            if (starsEl) starsEl.innerHTML = '';
+
+            let msgIdx = 0;
+
+            function nextMessage() {
+                if (msgIdx >= chatMessages.length) {
+                    /* Show stars one by one */
+                    setTimeout(() => {
+                        satisfaction.style.opacity = '1';
+                        for (let s = 0; s < 5; s++) {
+                            const star = document.createElement('span');
+                            star.className = 'star-anim';
+                            star.textContent = '\u2605';
+                            star.style.fontSize = '1rem';
+                            star.style.color = '#f59e0b';
+                            star.style.letterSpacing = '2px';
+                            starsEl.appendChild(star);
+                            setTimeout(() => { star.classList.add('anim-visible'); }, s * 250);
+                        }
+                    }, 500);
+                    return;
+                }
+
+                const msg = chatMessages[msgIdx];
+                const isClient = msg.type === 'client';
+
+                if (isClient) {
+                    /* Client message types out */
+                    const el = document.createElement('div');
+                    el.className = 'widget-msg widget-msg--client';
+                    messagesContainer.appendChild(el);
+                    typewriter(el, msg.text, 25, () => {
+                        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                        msgIdx++;
+                        setTimeout(nextMessage, 600);
+                    });
+                } else {
+                    /* Agent: typing indicator then message appears */
+                    const ti = addTypingIndicator(messagesContainer);
+                    setTimeout(() => {
+                        ti.remove();
+                        const el = document.createElement('div');
+                        el.className = 'widget-msg widget-msg--agent';
+                        el.style.opacity = '0';
+                        el.style.transform = 'translateY(10px)';
+                        el.style.transition = 'opacity 0.4s, transform 0.4s';
+                        if (msg.html) {
+                            el.innerHTML = msg.html;
+                        } else {
+                            el.textContent = msg.text;
+                        }
+                        messagesContainer.appendChild(el);
+                        setTimeout(() => {
+                            el.style.opacity = '1';
+                            el.style.transform = 'translateY(0)';
+                            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                        }, 50);
+                        msgIdx++;
+                        setTimeout(nextMessage, 800);
+                    }, 1200);
+                }
+            }
+
+            setTimeout(nextMessage, 1000);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !played) {
+                    played = true;
+                    runAnimation();
+                }
+            });
+        }, { threshold: 0.3 });
+
+        observer.observe(document.querySelector('.agent-mockup'));
+    })();
+    </script>
+<script>
+(function(){
+  try {
+    var pid = sessionStorage.getItem("bojob_prospect");
+    if (pid) {
+      document.querySelectorAll("a[href]").forEach(function(a) {
+        var href = a.getAttribute("href");
+        if (href && href.indexOf("index.html") >= 0 && href.indexOf("?p=") === -1) {
+          a.setAttribute("href", href + "?p=" + encodeURIComponent(pid));
+        }
+      });
+    }
+  } catch(e) {}
+})();
+</script>
+</body>
+</html>

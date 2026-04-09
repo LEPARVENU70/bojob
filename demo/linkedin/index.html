@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVEX Avocats Associés | LinkedIn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg-primary:#0a0a0f;
+  --bg-card:rgba(22,22,35,0.72);
+  --bg-card-solid:#161623;
+  --border:rgba(255,255,255,0.06);
+  --border-glow:rgba(61,31,181,0.25);
+  --text-primary:#f0f0f5;
+  --text-secondary:#8b8fa8;
+  --text-muted:#5a5e78;
+  --accent-blue:#0a66c2;
+  --accent-purple:#3d1fb5;
+  --accent-mid:#394696;
+  --accent-lavender:#8890c0;
+  --accent-link:#7eb8f7;
+  --glass-bg:rgba(22,22,35,0.65);
+  --glass-border:rgba(255,255,255,0.08);
+  --glass-blur:20px;
+}
+
+body{
+  background:var(--bg-primary);
+  color:var(--text-primary);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  overflow-x:hidden;
+}
+
+/* Noise overlay */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  pointer-events:none;
+  opacity:0.018;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat:repeat;
+  background-size:256px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(136,144,192,0.2);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:rgba(136,144,192,0.35)}
+
+a{color:var(--accent-link);text-decoration:none;transition:color 0.2s cubic-bezier(0.4,0,0.2,1)}
+a:hover{color:#a8d4ff;text-decoration:underline}
+
+/* ===== BOJOB BANNER ===== */
+.bojob-banner{
+  background:linear-gradient(135deg,#f97316 0%,#ea580c 50%,#dc4e09 100%);
+  color:#fff;
+  text-align:center;
+  padding:12px 20px;
+  font-size:14px;
+  font-weight:600;
+  position:sticky;
+  top:0;
+  z-index:1001;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  flex-wrap:wrap;
+  box-shadow:0 2px 20px rgba(249,115,22,0.25);
+}
+.bojob-banner svg{flex-shrink:0}
+.bojob-banner a{color:#fff;text-decoration:underline;font-weight:700}
+.bojob-banner a:hover{opacity:.85}
+
+/* ===== GLASSMORPHISM NAVBAR ===== */
+.li-nav{
+  background:rgba(16,16,28,0.75);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--glass-border);
+  padding:0 24px;
+  position:sticky;
+  top:44px;
+  z-index:1000;
+  transition:background 0.3s;
+}
+.li-nav-inner{
+  max-width:1128px;
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  height:54px;
+  gap:4px;
+}
+.li-nav .li-logo{
+  width:36px;height:36px;flex-shrink:0;
+  filter:drop-shadow(0 0 8px rgba(10,102,194,0.4));
+  transition:filter 0.3s;
+}
+.li-nav .li-logo:hover{filter:drop-shadow(0 0 14px rgba(10,102,194,0.65))}
+.li-nav-search{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:8px;
+  padding:8px 14px 8px 38px;
+  color:#fff;
+  font-size:13px;
+  width:280px;
+  margin-left:10px;
+  outline:none;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.li-nav-search:focus{
+  background:rgba(255,255,255,0.1);
+  border-color:rgba(10,102,194,0.4);
+  box-shadow:0 0 0 3px rgba(10,102,194,0.12);
+}
+.li-nav-search::placeholder{color:var(--text-muted)}
+.nav-icons{display:flex;align-items:center;gap:2px;margin-left:auto}
+.nav-icon{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:6px 14px;color:var(--text-muted);font-size:10px;cursor:pointer;
+  border-radius:8px;transition:all 0.25s cubic-bezier(0.4,0,0.2,1);
+  position:relative;
+}
+.nav-icon:hover{color:var(--text-primary);background:rgba(255,255,255,0.04)}
+.nav-icon::after{
+  content:'';position:absolute;bottom:0;left:50%;width:0;height:2px;
+  background:var(--accent-blue);border-radius:1px;
+  transition:all 0.25s cubic-bezier(0.4,0,0.2,1);
+  transform:translateX(-50%);
+}
+.nav-icon:hover::after{width:60%}
+.nav-icon svg{width:24px;height:24px;margin-bottom:2px}
+
+/* ===== LAYOUT ===== */
+.page-wrap{max-width:1128px;margin:0 auto;padding:24px 0 80px}
+.layout{display:flex;gap:24px}
+.main-col{flex:1;min-width:0}
+.side-col{width:310px;flex-shrink:0}
+
+/* ===== COVER BANNER WITH PARTICLES ===== */
+.cover{
+  position:relative;
+  border-radius:12px 12px 0 0;
+  overflow:hidden;
+  height:220px;
+  background:linear-gradient(135deg,var(--accent-purple) 0%,var(--accent-mid) 45%,var(--accent-lavender) 100%);
+}
+.cover-building{
+  position:absolute;right:0;top:0;height:100%;width:50%;
+  object-fit:cover;opacity:0.12;mix-blend-mode:luminosity;
+  mask-image:linear-gradient(to left,rgba(0,0,0,0.5),transparent);
+  -webkit-mask-image:linear-gradient(to left,rgba(0,0,0,0.5),transparent);
+}
+.cover-content{
+  position:absolute;bottom:28px;left:36px;right:36px;z-index:3;
+}
+.cover-content h1{
+  font-size:32px;font-weight:800;color:#fff;
+  text-shadow:0 2px 16px rgba(0,0,0,0.35),0 0 40px rgba(61,31,181,0.3);
+  letter-spacing:-0.02em;
+}
+.cover-content p{
+  font-size:15px;color:rgba(255,255,255,0.88);margin-top:6px;font-weight:400;
+  text-shadow:0 1px 8px rgba(0,0,0,0.25);
+}
+
+/* Floating particles (CSS only) */
+.cover-particles{position:absolute;inset:0;overflow:hidden;z-index:1}
+.particle{
+  position:absolute;
+  border-radius:50%;
+  opacity:0;
+  animation:floatParticle linear infinite;
+}
+.particle:nth-child(1){width:6px;height:6px;background:rgba(255,255,255,0.2);left:10%;animation-duration:12s;animation-delay:0s}
+.particle:nth-child(2){width:4px;height:4px;background:rgba(136,144,192,0.3);left:25%;animation-duration:15s;animation-delay:2s}
+.particle:nth-child(3){width:8px;height:8px;background:rgba(255,255,255,0.12);left:45%;animation-duration:18s;animation-delay:4s}
+.particle:nth-child(4){width:3px;height:3px;background:rgba(136,144,192,0.35);left:60%;animation-duration:10s;animation-delay:1s}
+.particle:nth-child(5){width:5px;height:5px;background:rgba(255,255,255,0.15);left:75%;animation-duration:14s;animation-delay:3s}
+.particle:nth-child(6){width:7px;height:7px;background:rgba(61,31,181,0.3);left:88%;animation-duration:16s;animation-delay:5s}
+.particle:nth-child(7){width:4px;height:4px;background:rgba(255,255,255,0.18);left:35%;animation-duration:11s;animation-delay:7s}
+.particle:nth-child(8){width:6px;height:6px;background:rgba(136,144,192,0.2);left:55%;animation-duration:13s;animation-delay:6s}
+
+/* Geometric shapes */
+.geo-shape{
+  position:absolute;
+  border:1px solid rgba(255,255,255,0.08);
+  animation:floatGeo ease-in-out infinite;
+  z-index:1;
+}
+.geo-shape:nth-child(9){
+  width:40px;height:40px;border-radius:8px;top:20%;right:15%;
+  animation-duration:8s;transform:rotate(45deg);
+}
+.geo-shape:nth-child(10){
+  width:24px;height:24px;border-radius:50%;top:40%;right:35%;
+  animation-duration:10s;animation-delay:2s;border-color:rgba(136,144,192,0.12);
+}
+.geo-shape:nth-child(11){
+  width:56px;height:56px;border-radius:12px;top:10%;right:50%;
+  animation-duration:12s;animation-delay:4s;transform:rotate(20deg);
+  border-color:rgba(255,255,255,0.05);
+}
+
+@keyframes floatParticle{
+  0%{transform:translateY(220px);opacity:0}
+  10%{opacity:1}
+  90%{opacity:1}
+  100%{transform:translateY(-20px);opacity:0}
+}
+@keyframes floatGeo{
+  0%,100%{transform:translateY(0) rotate(0deg);opacity:0.4}
+  50%{transform:translateY(-15px) rotate(10deg);opacity:0.7}
+}
+
+/* Gradient line at bottom of cover */
+.cover::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(136,144,192,0.4),transparent);
+  z-index:2;
+}
+
+/* ===== COMPANY INFO BAR (Glassmorphism) ===== */
+.info-bar{
+  background:var(--glass-bg);
+  backdrop-filter:blur(var(--glass-blur));
+  -webkit-backdrop-filter:blur(var(--glass-blur));
+  border:1px solid var(--glass-border);
+  border-top:none;
+  border-radius:0 0 12px 12px;
+  padding:22px 28px 18px;
+  position:relative;
+}
+.info-bar::before{
+  content:'';position:absolute;inset:-1px;border-radius:0 0 12px 12px;
+  background:linear-gradient(180deg,transparent 60%,rgba(61,31,181,0.06));
+  pointer-events:none;z-index:0;
+}
+.info-top{display:flex;align-items:flex-start;gap:18px;position:relative;z-index:1}
+.company-logo{
+  width:80px;height:80px;border-radius:12px;
+  background:linear-gradient(135deg,var(--accent-purple),#5b3fd4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:30px;font-weight:800;color:#fff;flex-shrink:0;
+  margin-top:-40px;border:4px solid var(--bg-card-solid);
+  position:relative;z-index:2;
+  box-shadow:0 0 0 1px rgba(61,31,181,0.3),0 0 30px rgba(61,31,181,0.25),0 8px 32px rgba(0,0,0,0.3);
+  animation:logoGlow 4s ease-in-out infinite;
+}
+@keyframes logoGlow{
+  0%,100%{box-shadow:0 0 0 1px rgba(61,31,181,0.3),0 0 30px rgba(61,31,181,0.2),0 8px 32px rgba(0,0,0,0.3)}
+  50%{box-shadow:0 0 0 1px rgba(61,31,181,0.5),0 0 40px rgba(61,31,181,0.35),0 8px 32px rgba(0,0,0,0.3)}
+}
+.info-text h2{font-size:24px;font-weight:800;display:flex;align-items:center;gap:8px;letter-spacing:-0.02em}
+.verified{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:22px;height:22px;background:var(--accent-blue);border-radius:50%;flex-shrink:0;
+  box-shadow:0 0 8px rgba(10,102,194,0.4);
+}
+.verified svg{width:12px;height:12px;fill:#fff}
+.info-meta{color:var(--text-secondary);font-size:13px;margin-top:5px;line-height:1.6}
+.info-meta span+span::before{content:" \00b7 ";color:var(--text-muted)}
+.followers{color:var(--accent-link);font-size:13px;margin-top:5px;font-weight:500}
+.followers .count{display:inline-block}
+.info-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn-follow{
+  background:linear-gradient(135deg,#0a66c2,#0052a3);
+  color:#fff;border:none;padding:9px 24px;border-radius:24px;font-size:14px;font-weight:600;
+  cursor:pointer;display:flex;align-items:center;gap:7px;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  box-shadow:0 2px 12px rgba(10,102,194,0.25);
+  position:relative;overflow:hidden;
+}
+.btn-follow::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(255,255,255,0.15),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.btn-follow:hover{
+  transform:translateY(-1px);
+  box-shadow:0 4px 20px rgba(10,102,194,0.4);
+}
+.btn-follow:hover::before{opacity:1}
+.btn-website{
+  background:transparent;color:var(--accent-link);
+  border:1px solid rgba(126,184,247,0.3);
+  padding:9px 24px;border-radius:24px;font-size:14px;font-weight:600;
+  cursor:pointer;transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+.btn-website:hover{
+  background:rgba(126,184,247,0.08);
+  border-color:rgba(126,184,247,0.5);
+  box-shadow:0 0 16px rgba(126,184,247,0.1);
+}
+
+/* ===== TABS ===== */
+.tabs{
+  display:flex;gap:0;margin-top:24px;
+  border-bottom:1px solid var(--border);
+  overflow-x:auto;
+}
+.tab{
+  padding:14px 22px;color:var(--text-muted);font-size:14px;font-weight:600;
+  cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;
+  transition:all 0.25s cubic-bezier(0.4,0,0.2,1);white-space:nowrap;
+  position:relative;
+}
+.tab:hover{color:var(--text-primary)}
+.tab.active{color:var(--text-primary);border-bottom-color:var(--accent-link)}
+
+/* ===== POST CARDS (Glassmorphism) ===== */
+.post{
+  background:var(--glass-bg);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-border);
+  border-radius:12px;
+  margin-top:18px;
+  overflow:hidden;
+  opacity:0;
+  transform:translateY(30px);
+  transition:all 0.6s cubic-bezier(0.22,1,0.36,1);
+  position:relative;
+}
+.post.visible{opacity:1;transform:translateY(0)}
+.post:hover{border-color:rgba(61,31,181,0.2);box-shadow:0 0 30px rgba(61,31,181,0.06)}
+
+.post-header{display:flex;align-items:flex-start;padding:18px 20px 0;gap:12px}
+.post-avatar{
+  width:48px;height:48px;border-radius:10px;
+  background:linear-gradient(135deg,var(--accent-purple),#5b3fd4);
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;font-weight:700;color:#fff;flex-shrink:0;
+  box-shadow:0 2px 10px rgba(61,31,181,0.2);
+}
+.post-author-info{flex:1;min-width:0}
+.post-author-name{
+  font-size:14px;font-weight:600;color:var(--text-primary);
+  display:flex;align-items:center;gap:6px;
+}
+.post-author-name .mini-badge{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:16px;height:16px;background:var(--accent-blue);border-radius:50%;
+  box-shadow:0 0 6px rgba(10,102,194,0.3);
+}
+.post-author-name .mini-badge svg{width:9px;height:9px;fill:#fff}
+.post-author-sub{font-size:12px;color:var(--text-secondary);margin-top:1px}
+.post-time{font-size:12px;color:var(--text-muted);display:flex;align-items:center;gap:4px;margin-top:2px}
+.post-time svg{width:14px;height:14px;fill:var(--text-muted)}
+
+.post-body{
+  padding:14px 20px 0;font-size:14px;line-height:1.6;
+  color:var(--text-primary);white-space:pre-wrap;word-wrap:break-word;
+}
+.post-body .hashtag{color:var(--accent-link);font-weight:500}
+.post-body .voir-plus{
+  color:var(--text-secondary);cursor:pointer;font-weight:500;font-size:13px;
+  transition:color 0.2s;display:inline;
+}
+.post-body .voir-plus:hover{color:var(--accent-link)}
+
+.post-image{width:100%;margin-top:14px}
+.post-image img{width:100%;display:block;max-height:420px;object-fit:cover}
+
+/* Engagement bar */
+.post-engagement{
+  padding:10px 20px;display:flex;align-items:center;justify-content:space-between;
+  color:var(--text-secondary);font-size:12px;
+  border-bottom:1px solid var(--border);
+}
+.engagement-left{display:flex;align-items:center;gap:6px}
+.reaction-icons{display:flex;margin-right:2px}
+.reaction-icon{
+  width:22px;height:22px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  margin-right:-5px;border:2px solid var(--bg-card-solid);
+  font-size:12px;position:relative;z-index:1;
+  transition:transform 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+.reaction-icon:hover{transform:scale(1.25);z-index:10}
+.reaction-icon:nth-child(1){z-index:4}
+.reaction-icon:nth-child(2){z-index:3}
+.reaction-icon:nth-child(3){z-index:2}
+.reaction-icon.r-like{background:#0a66c2}
+.reaction-icon.r-love{background:#df362d}
+.reaction-icon.r-celebrate{background:#6dae4f}
+.reaction-icon.r-insightful{background:#e9a53e}
+
+.engagement-right{display:flex;gap:14px}
+.engagement-right span{transition:color 0.2s;cursor:pointer}
+.engagement-right span:hover{color:var(--accent-link)}
+
+/* Action buttons */
+.post-actions{display:flex;padding:4px 10px}
+.action-btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:11px 8px;color:var(--text-secondary);font-size:13px;font-weight:600;
+  border-radius:8px;cursor:pointer;
+  transition:all 0.25s cubic-bezier(0.4,0,0.2,1);
+  border:none;background:none;position:relative;overflow:hidden;
+}
+.action-btn::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at center,rgba(255,255,255,0.04),transparent);
+  opacity:0;transition:opacity 0.25s;
+}
+.action-btn:hover{color:var(--text-primary);background:rgba(255,255,255,0.04)}
+.action-btn:hover::before{opacity:1}
+.action-btn svg{width:20px;height:20px;fill:currentColor;flex-shrink:0}
+.action-btn.liked{color:var(--accent-blue)}
+.action-btn.liked svg{fill:var(--accent-blue)}
+
+/* Like animation */
+@keyframes likeAnim{
+  0%{transform:scale(1)}
+  25%{transform:scale(1.3)}
+  50%{transform:scale(0.95)}
+  100%{transform:scale(1)}
+}
+.like-bounce{animation:likeAnim 0.4s cubic-bezier(0.4,0,0.2,1)}
+
+/* Comment preview */
+.comment-preview{
+  padding:12px 20px 14px;
+  border-top:1px solid var(--border);
+  display:flex;gap:10px;align-items:flex-start;
+}
+.comment-avatar{
+  width:32px;height:32px;border-radius:50%;
+  background:linear-gradient(135deg,#2d3748,#3d4a5c);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-secondary);font-size:11px;font-weight:700;flex-shrink:0;
+}
+.comment-bubble{
+  background:rgba(255,255,255,0.04);
+  border-radius:0 12px 12px 12px;
+  padding:8px 12px;flex:1;
+}
+.comment-author{font-size:12px;font-weight:600;color:var(--text-primary)}
+.comment-text{font-size:12px;color:var(--text-secondary);margin-top:2px;line-height:1.4}
+.comment-time{font-size:11px;color:var(--text-muted);margin-top:4px}
+
+/* ===== SIDEBAR (Glassmorphism + Sticky) ===== */
+.side-col-inner{position:sticky;top:110px}
+
+.side-card{
+  background:var(--glass-bg);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--glass-border);
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:18px;
+  position:relative;
+  overflow:hidden;
+  transition:border-color 0.3s,box-shadow 0.3s;
+}
+.side-card:hover{
+  border-color:rgba(136,144,192,0.12);
+  box-shadow:0 0 20px rgba(61,31,181,0.04);
+}
+
+/* Gradient accent line on about card */
+.side-card.about-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent-purple),var(--accent-mid),var(--accent-lavender));
+  border-radius:12px 12px 0 0;
+}
+
+.side-card h3{
+  font-size:16px;font-weight:700;margin-bottom:14px;color:var(--text-primary);
+  letter-spacing:-0.01em;
+}
+.side-card p{color:var(--text-secondary);font-size:13px;line-height:1.6;margin-bottom:12px}
+.side-card .detail{
+  display:flex;align-items:flex-start;gap:10px;margin-bottom:10px;
+  font-size:13px;color:var(--text-secondary);
+  transition:color 0.2s;
+}
+.side-card .detail:hover{color:var(--text-primary)}
+.side-card .detail svg{width:16px;height:16px;fill:var(--text-muted);flex-shrink:0;margin-top:2px;transition:fill 0.2s}
+.side-card .detail:hover svg{fill:var(--accent-lavender)}
+.side-card .detail a{color:var(--accent-link)}
+.side-card hr{border:none;border-top:1px solid var(--border);margin:14px 0}
+
+/* Employee card */
+.employee-row{
+  display:flex;align-items:center;gap:12px;margin-top:12px;
+  padding:10px;border-radius:10px;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  cursor:pointer;
+}
+.employee-row:hover{background:rgba(255,255,255,0.04)}
+.employee-photo{
+  width:52px;height:52px;border-radius:50%;object-fit:cover;flex-shrink:0;
+  border:2px solid transparent;
+  transition:border-color 0.3s,box-shadow 0.3s;
+}
+.employee-row:hover .employee-photo{
+  border-color:rgba(61,31,181,0.4);
+  box-shadow:0 0 16px rgba(61,31,181,0.2);
+}
+.employee-info{flex:1;min-width:0}
+.employee-name{font-size:13px;font-weight:600;color:var(--text-primary)}
+.employee-title{font-size:12px;color:var(--text-secondary);line-height:1.4;margin-top:2px}
+
+/* Similar pages */
+.similar-item{
+  display:flex;align-items:center;gap:12px;margin-bottom:14px;
+  padding:8px;border-radius:10px;
+  transition:all 0.3s cubic-bezier(0.4,0,0.2,1);
+  cursor:pointer;
+}
+.similar-item:last-child{margin-bottom:0}
+.similar-item:hover{background:rgba(255,255,255,0.04)}
+.similar-logo{
+  width:42px;height:42px;border-radius:8px;
+  background:rgba(255,255,255,0.06);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text-secondary);font-size:12px;font-weight:700;flex-shrink:0;
+  border:1px solid var(--glass-border);
+  transition:border-color 0.3s;
+}
+.similar-item:hover .similar-logo{border-color:rgba(136,144,192,0.2)}
+.similar-name{font-size:13px;font-weight:600;color:var(--text-primary)}
+.similar-type{font-size:12px;color:var(--text-secondary)}
+.similar-follow{
+  margin-left:auto;
+  padding:5px 14px;border-radius:16px;font-size:12px;font-weight:600;
+  border:1px solid rgba(126,184,247,0.3);color:var(--accent-link);
+  background:transparent;cursor:pointer;
+  transition:all 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+.similar-follow:hover{
+  background:rgba(126,184,247,0.08);
+  border-color:rgba(126,184,247,0.5);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+  .side-col{display:none}
+  .layout{padding:0 14px}
+  .cover{height:170px}
+  .cover-content h1{font-size:22px}
+  .li-nav-search{width:160px}
+  .nav-icons .nav-label{display:none}
+}
+@media(max-width:600px){
+  .info-top{flex-direction:column;align-items:flex-start}
+  .company-logo{margin-top:-32px}
+  .post-actions{flex-wrap:wrap}
+  .action-btn span{display:none}
+  .cover{height:140px}
+  .cover-content{bottom:16px;left:20px;right:20px}
+  .cover-content h1{font-size:20px}
+}
+
+/* ===== STAGGERED ANIMATION DELAYS ===== */
+.post:nth-child(1){transition-delay:0s}
+.post:nth-child(2){transition-delay:0.08s}
+.post:nth-child(3){transition-delay:0.16s}
+.post:nth-child(4){transition-delay:0.24s}
+.post:nth-child(5){transition-delay:0.32s}
+
+/* Counter animation helper */
+@keyframes countUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.count-animated{animation:countUp 0.6s cubic-bezier(0.22,1,0.36,1) forwards}
+</style>
+</head>
+<body>
+
+<!-- BOJOB BANNER -->
+<div class="bojob-banner">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+  Cette page LinkedIn a &eacute;t&eacute; g&eacute;n&eacute;r&eacute;e automatiquement par l'agent <strong>John</strong> pour AVEX Avocats
+  &mdash; <a href="#">Voir la fiche prospect Bojob &rarr;</a>
+</div>
+
+<!-- LINKEDIN NAV -->
+<nav class="li-nav">
+  <div class="li-nav-inner">
+    <svg class="li-logo" viewBox="0 0 34 34"><rect width="34" height="34" rx="4" fill="#0a66c2"/><path d="M10 14v10h-3V14h3zm-1.5-5a1.75 1.75 0 110 3.5 1.75 1.75 0 010-3.5zM13 14h2.8v1.4h.04c.39-.74 1.35-1.5 2.76-1.5 2.95 0 3.5 1.94 3.5 4.47V24h-2.9v-5c0-1.2-.02-2.73-1.66-2.73-1.66 0-1.92 1.3-1.92 2.64V24H13V14z" fill="#fff"/></svg>
+    <input class="li-nav-search" type="text" placeholder="Rechercher">
+    <div class="nav-icons">
+      <div class="nav-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 9v2h-2v7a3 3 0 01-3 3H6a3 3 0 01-3-3v-7H1V9l11-7 11 7zM7 11v7h10v-7H7z"/></svg><span class="nav-label">Accueil</span></div>
+      <div class="nav-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 16v6H3v-6a3 3 0 013-3h3a3 3 0 013 3zm5.5-3A3.5 3.5 0 1014 9.5a3.5 3.5 0 003.5 3.5zm1 2h-2a2.5 2.5 0 00-2.5 2.5V22h7v-4.5a2.5 2.5 0 00-2.5-2.5zM7.5 8a3 3 0 100-6 3 3 0 000 6z"/></svg><span class="nav-label">R&eacute;seau</span></div>
+      <div class="nav-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 12h-1V8a3 3 0 00-3-3H7a3 3 0 00-3 3v4H3a1 1 0 00-1 1v1a5 5 0 005 5h10a5 5 0 005-5v-1a1 1 0 00-1-1z"/></svg><span class="nav-label">Emplois</span></div>
+      <div class="nav-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3H8a3 3 0 00-3 3v12a3 3 0 003 3h8a3 3 0 003-3V6a3 3 0 00-3-3zm-2 14H10v-2h4v2zm2-5H8V8h8v4z"/></svg><span class="nav-label">Messagerie</span></div>
+      <div class="nav-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 3a3 3 0 00-3 3v12a3 3 0 106 0V6a3 3 0 00-3-3zM5 12a2 2 0 00-2 2v4a2 2 0 104 0v-4a2 2 0 00-2-2zm6-4a2 2 0 00-2 2v8a2 2 0 104 0v-8a2 2 0 00-2-2z"/></svg><span class="nav-label">Notifications</span></div>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="page-wrap">
+<div class="layout">
+
+<!-- MAIN COLUMN -->
+<div class="main-col">
+
+  <!-- Cover Banner -->
+  <div class="cover">
+    <div class="cover-particles">
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="particle"></div>
+      <div class="geo-shape"></div>
+      <div class="geo-shape"></div>
+      <div class="geo-shape"></div>
+    </div>
+    <img class="cover-building" src="https://www.avex-avocats.fr/project/resources/img/type9/imgimmeuble_1.jpg" alt="" onerror="this.style.display='none'">
+    <div class="cover-content">
+      <h1>AVEX Avocats Associ&eacute;s</h1>
+      <p>Cabinet d'Avocats Conseils depuis 1986</p>
+    </div>
+  </div>
+
+  <!-- Info Bar -->
+  <div class="info-bar">
+    <div class="info-top">
+      <div class="company-logo">AX</div>
+      <div>
+        <div class="info-text">
+          <h2>AVEX Avocats Associ&eacute;s <span class="verified"><svg viewBox="0 0 16 16"><path d="M8 0l2.1 2.3L13 1.6l.4 2.9 2.9.4-.7 2.8L18 10l-2.3 2.1.7 2.8-2.9.4-.4 2.9-2.8-.7L8 20l-2.1-2.3L3 18.4l-.4-2.9-2.9-.4.7-2.8L-2 10l2.3-2.1-.7-2.8 2.9-.4.4-2.9 2.8.7L8 0zm-1 11.4L4.6 9 3.2 10.4l3.8 3.8 7-7L12.6 5.8 7 11.4z"/></svg></span></h2>
+        </div>
+        <div class="info-meta">
+          <span>Cabinet d'avocats</span>
+          <span>Montpellier, Occitanie</span>
+          <span>6 employ&eacute;s</span>
+        </div>
+        <div class="followers"><span class="count" data-target="1245">0</span> abonn&eacute;s</div>
+        <div class="info-actions">
+          <button class="btn-follow" id="followBtn" onclick="toggleFollow(this)"><svg width="14" height="14" viewBox="0 0 16 16" fill="#fff"><path d="M8 0a8 8 0 110 16A8 8 0 018 0zm3.5 5.5h-3V2.5h-1v3h-3v1h3v3h1v-3h3v-1z"/></svg> <span>Suivre</span></button>
+          <button class="btn-website" onclick="window.open('https://avex-avocats.fr','_blank')">Visiter le site web</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <div class="tab active">Accueil</div>
+    <div class="tab">Publications</div>
+    <div class="tab">Emplois</div>
+    <div class="tab">&Agrave; propos</div>
+  </div>
+
+  <!-- POST 1 -->
+  <div class="post">
+    <div class="post-header">
+      <div class="post-avatar">AX</div>
+      <div class="post-author-info">
+        <div class="post-author-name">AVEX Avocats Associ&eacute;s <span class="mini-badge"><svg viewBox="0 0 16 16"><path d="M8 0l2.1 2.3L13 1.6l.4 2.9 2.9.4-.7 2.8L18 10l-2.3 2.1.7 2.8-2.9.4-.4 2.9-2.8-.7L8 20l-2.1-2.3L3 18.4l-.4-2.9-2.9-.4.7-2.8L-2 10l2.3-2.1-.7-2.8 2.9-.4.4-2.9 2.8.7L8 0zm-1 11.4L4.6 9 3.2 10.4l3.8 3.8 7-7L12.6 5.8 7 11.4z"/></svg></span></div>
+        <div class="post-author-sub">1 245 abonn&eacute;s</div>
+        <div class="post-time">Il y a 2 jours <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+    <div class="post-body" data-full="true">&#127970; <strong>Cession d'entreprise : les 7 erreurs que nous voyons encore trop souvent chez nos clients.</strong>
+
+Apr&egrave;s 40 ans d'accompagnement de dirigeants dans leurs op&eacute;rations de cession, voici les pi&egrave;ges les plus fr&eacute;quents :
+
+1. Ne pas anticiper la due diligence
+2. Sous-estimer la clause de garantie d'actif et passif
+3. N&eacute;gliger l'impact fiscal
+4. Oublier de pr&eacute;venir les salari&eacute;s (obligation l&eacute;gale !)
+5. Ne pas prot&eacute;ger la confidentialit&eacute; en amont
+6. Mal &eacute;valuer l'entreprise
+7. Signer sans faire relire par un avocat sp&eacute;cialis&eacute;
+
+Chaque erreur peut co&ucirc;ter des dizaines de milliers d'euros.
+
+&#128073; Prenez rendez-vous pour un audit gratuit de votre projet de cession.
+
+<span class="hashtag">#CessionEntreprise #DroitDesSoci&eacute;t&eacute;s #Avocat #Montpellier #PME</span></div>
+    <div class="post-engagement">
+      <div class="engagement-left">
+        <div class="reaction-icons">
+          <div class="reaction-icon r-like">&#128077;</div>
+          <div class="reaction-icon r-love">&#10084;&#65039;</div>
+          <div class="reaction-icon r-insightful">&#128161;</div>
+        </div>
+        <span class="like-count">47</span>
+      </div>
+      <div class="engagement-right">
+        <span>12 commentaires</span>
+        <span>3 partages</span>
+      </div>
+    </div>
+    <div class="post-actions">
+      <button class="action-btn" onclick="toggleLike(this)"><svg viewBox="0 0 24 24"><path d="M19.46 11l-3.91-3.91a7 7 0 01-1.69-2.74l-.49-1.47A2.76 2.76 0 0010.76 1 2.75 2.75 0 008 3.74v1.12a9.19 9.19 0 00.46 2.85L8.89 9H4.12A2.12 2.12 0 002 11.12a2.16 2.16 0 00.92 1.76A2.11 2.11 0 002 14.62a2.14 2.14 0 001.28 2 2 2 0 00-.28 1 2.12 2.12 0 002 2.12v.14A2.12 2.12 0 007.12 22h7.49a8.08 8.08 0 003.58-.84l.31-.16H21V11z"/></svg><span>J'aime</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M7 9h10v1H7V9zm0 3h7v1H7v-1zm19-5v12a3 3 0 01-3 3H7.5L2 18V7a3 3 0 013-3h18a3 3 0 013 3z"/></svg><span>Commenter</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M23 12l-4.6 7H16l4-6H8V9h12l-4-6h2.4z"/><path d="M1 18V6h2v12H1z"/></svg><span>Partager</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M21 3L0 10l7.66 4.26L21 3zm-7.44 18l4.26-7.66L21 3 6.56 14.56z"/></svg><span>Envoyer</span></button>
+    </div>
+    <!-- Comment preview -->
+    <div class="comment-preview">
+      <div class="comment-avatar">JD</div>
+      <div>
+        <div class="comment-bubble">
+          <div class="comment-author">Jean Dupont</div>
+          <div class="comment-text">Excellent rappel ! Le point 2 sur la GAP est trop souvent n&eacute;glig&eacute;.</div>
+        </div>
+        <div class="comment-time">Il y a 1 jour &middot; J'aime &middot; R&eacute;pondre</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 2 -->
+  <div class="post">
+    <div class="post-header">
+      <div class="post-avatar">AX</div>
+      <div class="post-author-info">
+        <div class="post-author-name">AVEX Avocats Associ&eacute;s <span class="mini-badge"><svg viewBox="0 0 16 16"><path d="M8 0l2.1 2.3L13 1.6l.4 2.9 2.9.4-.7 2.8L18 10l-2.3 2.1.7 2.8-2.9.4-.4 2.9-2.8-.7L8 20l-2.1-2.3L3 18.4l-.4-2.9-2.9-.4.7-2.8L-2 10l2.3-2.1-.7-2.8 2.9-.4.4-2.9 2.8.7L8 0zm-1 11.4L4.6 9 3.2 10.4l3.8 3.8 7-7L12.6 5.8 7 11.4z"/></svg></span></div>
+        <div class="post-author-sub">1 245 abonn&eacute;s</div>
+        <div class="post-time">Il y a 5 jours <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+    <div class="post-body">&#9878;&#65039; <strong>FLASH JURIDIQUE</strong>
+
+Dormir au travail ne justifie pas TOUJOURS un licenciement !
+
+La Cour de cassation vient de le rappeler : tout d&eacute;pend du contexte, du poste occup&eacute; et des cons&eacute;quences.
+
+Un salari&eacute; qui s'assoupit ponctuellement &agrave; son bureau &#8800; un agent de s&eacute;curit&eacute; qui s'endort en poste.
+
+Avant de sanctionner, consultez votre avocat en droit social.
+
+&#128222; 04 67 22 76 22
+
+<span class="hashtag">#DroitSocial #Licenciement #DroitDuTravail #RH #Employeur</span></div>
+    <div class="post-engagement">
+      <div class="engagement-left">
+        <div class="reaction-icons">
+          <div class="reaction-icon r-like">&#128077;</div>
+          <div class="reaction-icon r-love">&#10084;&#65039;</div>
+        </div>
+        <span class="like-count">89</span>
+      </div>
+      <div class="engagement-right">
+        <span>23 commentaires</span>
+      </div>
+    </div>
+    <div class="post-actions">
+      <button class="action-btn" onclick="toggleLike(this)"><svg viewBox="0 0 24 24"><path d="M19.46 11l-3.91-3.91a7 7 0 01-1.69-2.74l-.49-1.47A2.76 2.76 0 0010.76 1 2.75 2.75 0 008 3.74v1.12a9.19 9.19 0 00.46 2.85L8.89 9H4.12A2.12 2.12 0 002 11.12a2.16 2.16 0 00.92 1.76A2.11 2.11 0 002 14.62a2.14 2.14 0 001.28 2 2 2 0 00-.28 1 2.12 2.12 0 002 2.12v.14A2.12 2.12 0 007.12 22h7.49a8.08 8.08 0 003.58-.84l.31-.16H21V11z"/></svg><span>J'aime</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M7 9h10v1H7V9zm0 3h7v1H7v-1zm19-5v12a3 3 0 01-3 3H7.5L2 18V7a3 3 0 013-3h18a3 3 0 013 3z"/></svg><span>Commenter</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M23 12l-4.6 7H16l4-6H8V9h12l-4-6h2.4z"/><path d="M1 18V6h2v12H1z"/></svg><span>Partager</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M21 3L0 10l7.66 4.26L21 3zm-7.44 18l4.26-7.66L21 3 6.56 14.56z"/></svg><span>Envoyer</span></button>
+    </div>
+    <!-- Comment preview -->
+    <div class="comment-preview">
+      <div class="comment-avatar">SL</div>
+      <div>
+        <div class="comment-bubble">
+          <div class="comment-author">Sophie Laurent</div>
+          <div class="comment-text">Tr&egrave;s instructif. On a tendance &agrave; r&eacute;agir trop vite c&ocirc;t&eacute; RH.</div>
+        </div>
+        <div class="comment-time">Il y a 3 jours &middot; 4 J'aime &middot; R&eacute;pondre</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- POST 3 (with photo) -->
+  <div class="post">
+    <div class="post-header">
+      <div class="post-avatar">AX</div>
+      <div class="post-author-info">
+        <div class="post-author-name">AVEX Avocats Associ&eacute;s <span class="mini-badge"><svg viewBox="0 0 16 16"><path d="M8 0l2.1 2.3L13 1.6l.4 2.9 2.9.4-.7 2.8L18 10l-2.3 2.1.7 2.8-2.9.4-.4 2.9-2.8-.7L8 20l-2.1-2.3L3 18.4l-.4-2.9-2.9-.4.7-2.8L-2 10l2.3-2.1-.7-2.8 2.9-.4.4-2.9 2.8.7L8 0zm-1 11.4L4.6 9 3.2 10.4l3.8 3.8 7-7L12.6 5.8 7 11.4z"/></svg></span></div>
+        <div class="post-author-sub">1 245 abonn&eacute;s</div>
+        <div class="post-time">Il y a 1 semaine <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+    <div class="post-body">&#128227; <strong>Nous avons le plaisir de vous pr&eacute;senter notre &eacute;quipe !</strong>
+
+Ma&icirc;tre Muriel Sarradin, avocate au Barreau de Montpellier depuis plus de 35 ans.
+
+Sp&eacute;cialis&eacute;e en droit des soci&eacute;t&eacute;s et droit fiscal, elle accompagne les dirigeants de PME et de professions lib&eacute;rales dans toutes les &eacute;tapes de la vie de leur entreprise.
+
+&laquo; Mon objectif est d'&eacute;tablir une relation de confiance et de proximit&eacute; avec chaque client &raquo; &mdash; Me Sarradin
+
+<span class="hashtag">#&Eacute;quipe #Cabinet #Avocats #Montpellier</span></div>
+    <div class="post-image">
+      <img src="https://www.avex-avocats.fr/project/resources/img/type9/equipesarradin.jpg" alt="Ma&icirc;tre Muriel Sarradin" onerror="this.parentElement.innerHTML='<div style=&quot;height:300px;background:linear-gradient(135deg,#3d1fb5,#394696);display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;font-weight:600&quot;>Me Muriel Sarradin &mdash; Avocate au Barreau de Montpellier</div>'">
+    </div>
+    <div class="post-engagement">
+      <div class="engagement-left">
+        <div class="reaction-icons">
+          <div class="reaction-icon r-like">&#128077;</div>
+          <div class="reaction-icon r-love">&#10084;&#65039;</div>
+          <div class="reaction-icon r-celebrate">&#128079;</div>
+        </div>
+        <span class="like-count">134</span>
+      </div>
+      <div class="engagement-right">
+        <span>8 commentaires</span>
+      </div>
+    </div>
+    <div class="post-actions">
+      <button class="action-btn" onclick="toggleLike(this)"><svg viewBox="0 0 24 24"><path d="M19.46 11l-3.91-3.91a7 7 0 01-1.69-2.74l-.49-1.47A2.76 2.76 0 0010.76 1 2.75 2.75 0 008 3.74v1.12a9.19 9.19 0 00.46 2.85L8.89 9H4.12A2.12 2.12 0 002 11.12a2.16 2.16 0 00.92 1.76A2.11 2.11 0 002 14.62a2.14 2.14 0 001.28 2 2 2 0 00-.28 1 2.12 2.12 0 002 2.12v.14A2.12 2.12 0 007.12 22h7.49a8.08 8.08 0 003.58-.84l.31-.16H21V11z"/></svg><span>J'aime</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M7 9h10v1H7V9zm0 3h7v1H7v-1zm19-5v12a3 3 0 01-3 3H7.5L2 18V7a3 3 0 013-3h18a3 3 0 013 3z"/></svg><span>Commenter</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M23 12l-4.6 7H16l4-6H8V9h12l-4-6h2.4z"/><path d="M1 18V6h2v12H1z"/></svg><span>Partager</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M21 3L0 10l7.66 4.26L21 3zm-7.44 18l4.26-7.66L21 3 6.56 14.56z"/></svg><span>Envoyer</span></button>
+    </div>
+  </div>
+
+  <!-- POST 4 -->
+  <div class="post">
+    <div class="post-header">
+      <div class="post-avatar">AX</div>
+      <div class="post-author-info">
+        <div class="post-author-name">AVEX Avocats Associ&eacute;s <span class="mini-badge"><svg viewBox="0 0 16 16"><path d="M8 0l2.1 2.3L13 1.6l.4 2.9 2.9.4-.7 2.8L18 10l-2.3 2.1.7 2.8-2.9.4-.4 2.9-2.8-.7L8 20l-2.1-2.3L3 18.4l-.4-2.9-2.9-.4.7-2.8L-2 10l2.3-2.1-.7-2.8 2.9-.4.4-2.9 2.8.7L8 0zm-1 11.4L4.6 9 3.2 10.4l3.8 3.8 7-7L12.6 5.8 7 11.4z"/></svg></span></div>
+        <div class="post-author-sub">1 245 abonn&eacute;s</div>
+        <div class="post-time">Il y a 2 semaines <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+    <div class="post-body" data-truncated="true" data-fulltext="&#128203; BAIL COMMERCIAL : 3 clauses &agrave; v&eacute;rifier AVANT de signer
+
+1&#65039;&#8419; La clause de r&eacute;vision du loyer
+&#8594; ICC, ILC ou ILAT ? Chaque indice a des cons&eacute;quences diff&eacute;rentes sur vos charges.
+
+2&#65039;&#8419; La clause de destination
+&#8594; V&eacute;rifiez que votre activit&eacute; est bien couverte. Un changement d'activit&eacute; peut entra&icirc;ner la r&eacute;siliation du bail.
+
+3&#65039;&#8419; La clause de cession
+&#8594; Pouvez-vous c&eacute;der votre bail en cas de vente du fonds ? &Agrave; quelles conditions ?
+
+&#9888;&#65039; Un bail commercial vous engage pour 9 ans minimum. Ne signez jamais sans conseil juridique.
+
+#BailCommercial #DroitCommercial #Immobilier #Montpellier">&#128203; <strong>BAIL COMMERCIAL : 3 clauses &agrave; v&eacute;rifier AVANT de signer</strong>
+
+1&#65039;&#8419; La clause de r&eacute;vision du loyer
+&#8594; ICC, ILC ou ILAT ? Chaque indice a des cons&eacute;quences diff&eacute;rentes sur vos charges.
+
+2&#65039;&#8419; La clause de destination
+&#8594; V&eacute;rifiez que votre activit&eacute; est bien couverte. Un changement d'activit&eacute;... <span class="voir-plus" onclick="expandPost(this)">voir plus</span></div>
+    <div class="post-engagement">
+      <div class="engagement-left">
+        <div class="reaction-icons">
+          <div class="reaction-icon r-like">&#128077;</div>
+          <div class="reaction-icon r-insightful">&#128161;</div>
+        </div>
+        <span class="like-count">62</span>
+      </div>
+      <div class="engagement-right">
+        <span>15 commentaires</span>
+      </div>
+    </div>
+    <div class="post-actions">
+      <button class="action-btn" onclick="toggleLike(this)"><svg viewBox="0 0 24 24"><path d="M19.46 11l-3.91-3.91a7 7 0 01-1.69-2.74l-.49-1.47A2.76 2.76 0 0010.76 1 2.75 2.75 0 008 3.74v1.12a9.19 9.19 0 00.46 2.85L8.89 9H4.12A2.12 2.12 0 002 11.12a2.16 2.16 0 00.92 1.76A2.11 2.11 0 002 14.62a2.14 2.14 0 001.28 2 2 2 0 00-.28 1 2.12 2.12 0 002 2.12v.14A2.12 2.12 0 007.12 22h7.49a8.08 8.08 0 003.58-.84l.31-.16H21V11z"/></svg><span>J'aime</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M7 9h10v1H7V9zm0 3h7v1H7v-1zm19-5v12a3 3 0 01-3 3H7.5L2 18V7a3 3 0 013-3h18a3 3 0 013 3z"/></svg><span>Commenter</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M23 12l-4.6 7H16l4-6H8V9h12l-4-6h2.4z"/><path d="M1 18V6h2v12H1z"/></svg><span>Partager</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M21 3L0 10l7.66 4.26L21 3zm-7.44 18l4.26-7.66L21 3 6.56 14.56z"/></svg><span>Envoyer</span></button>
+    </div>
+  </div>
+
+  <!-- POST 5 -->
+  <div class="post">
+    <div class="post-header">
+      <div class="post-avatar">AX</div>
+      <div class="post-author-info">
+        <div class="post-author-name">AVEX Avocats Associ&eacute;s <span class="mini-badge"><svg viewBox="0 0 16 16"><path d="M8 0l2.1 2.3L13 1.6l.4 2.9 2.9.4-.7 2.8L18 10l-2.3 2.1.7 2.8-2.9.4-.4 2.9-2.8-.7L8 20l-2.1-2.3L3 18.4l-.4-2.9-2.9-.4.7-2.8L-2 10l2.3-2.1-.7-2.8 2.9-.4.4-2.9 2.8.7L8 0zm-1 11.4L4.6 9 3.2 10.4l3.8 3.8 7-7L12.6 5.8 7 11.4z"/></svg></span></div>
+        <div class="post-author-sub">1 245 abonn&eacute;s</div>
+        <div class="post-time">Il y a 3 semaines <svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 4v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+      </div>
+    </div>
+    <div class="post-body">&#127919; <strong>Dirigeants de PME &agrave; Montpellier,</strong>
+
+Votre entreprise m&eacute;rite un accompagnement juridique sur mesure.
+
+Ce que nous vous offrons :
+&#9989; Un interlocuteur d&eacute;di&eacute; qui conna&icirc;t votre dossier
+&#9989; Une r&eacute;activit&eacute; de 24h sur vos questions
+&#9989; Une vision globale (juridique + fiscale + sociale)
+&#9989; 40 ans d'exp&eacute;rience au service des entrepreneurs
+
+&#128205; Cabinet AVEX &mdash; Le Mill&eacute;naire, Montpellier
+&#128222; 04 67 22 76 22
+&#127760; avex-avocats.fr
+
+Premier rendez-vous gratuit pour faire le point.
+
+<span class="hashtag">#Avocat #Montpellier #PME #DroitDesAffaires #ConseilJuridique</span></div>
+    <div class="post-engagement">
+      <div class="engagement-left">
+        <div class="reaction-icons">
+          <div class="reaction-icon r-like">&#128077;</div>
+          <div class="reaction-icon r-love">&#10084;&#65039;</div>
+          <div class="reaction-icon r-celebrate">&#128079;</div>
+        </div>
+        <span class="like-count">156</span>
+      </div>
+      <div class="engagement-right">
+        <span>28 commentaires</span>
+      </div>
+    </div>
+    <div class="post-actions">
+      <button class="action-btn" onclick="toggleLike(this)"><svg viewBox="0 0 24 24"><path d="M19.46 11l-3.91-3.91a7 7 0 01-1.69-2.74l-.49-1.47A2.76 2.76 0 0010.76 1 2.75 2.75 0 008 3.74v1.12a9.19 9.19 0 00.46 2.85L8.89 9H4.12A2.12 2.12 0 002 11.12a2.16 2.16 0 00.92 1.76A2.11 2.11 0 002 14.62a2.14 2.14 0 001.28 2 2 2 0 00-.28 1 2.12 2.12 0 002 2.12v.14A2.12 2.12 0 007.12 22h7.49a8.08 8.08 0 003.58-.84l.31-.16H21V11z"/></svg><span>J'aime</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M7 9h10v1H7V9zm0 3h7v1H7v-1zm19-5v12a3 3 0 01-3 3H7.5L2 18V7a3 3 0 013-3h18a3 3 0 013 3z"/></svg><span>Commenter</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M23 12l-4.6 7H16l4-6H8V9h12l-4-6h2.4z"/><path d="M1 18V6h2v12H1z"/></svg><span>Partager</span></button>
+      <button class="action-btn"><svg viewBox="0 0 24 24"><path d="M21 3L0 10l7.66 4.26L21 3zm-7.44 18l4.26-7.66L21 3 6.56 14.56z"/></svg><span>Envoyer</span></button>
+    </div>
+    <!-- Comment preview -->
+    <div class="comment-preview">
+      <div class="comment-avatar">PM</div>
+      <div>
+        <div class="comment-bubble">
+          <div class="comment-author">Pierre Martin</div>
+          <div class="comment-text">Je recommande vivement ! Cabinet tr&egrave;s professionnel et &agrave; l'&eacute;coute.</div>
+        </div>
+        <div class="comment-time">Il y a 2 semaines &middot; 12 J'aime &middot; R&eacute;pondre</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main-col -->
+
+<!-- SIDEBAR -->
+<div class="side-col">
+<div class="side-col-inner">
+
+  <!-- About Card -->
+  <div class="side-card about-card">
+    <h3>&Agrave; propos</h3>
+    <p>AVEX Avocats Associ&eacute;s (anciennement Cabinet Auz&eacute;py Associ&eacute;s) accompagne les dirigeants, PME et professions lib&eacute;rales depuis 1986 en droit des soci&eacute;t&eacute;s, droit fiscal, droit commercial et droit social.</p>
+    <hr>
+    <div class="detail">
+      <svg viewBox="0 0 16 16"><path d="M8 1a5 5 0 00-5 5c0 4 5 9 5 9s5-5 5-9a5 5 0 00-5-5zm0 7a2 2 0 110-4 2 2 0 010 4z"/></svg>
+      <span>770 Rue Alfred Nobel, Le Mill&eacute;naire<br>34000 Montpellier</span>
+    </div>
+    <div class="detail">
+      <svg viewBox="0 0 16 16"><path d="M14 2H2a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V4a2 2 0 00-2-2zm0 3.5L8 9 2 5.5V4l6 3.5L14 4v1.5z"/></svg>
+      <a href="mailto:contact@avex-avocats.fr">contact@avex-avocats.fr</a>
+    </div>
+    <div class="detail">
+      <svg viewBox="0 0 16 16"><path d="M13.6 10.8l-2.2-.7a1 1 0 00-1 .3l-.8.9a11.05 11.05 0 01-4.9-4.9l.9-.8a1 1 0 00.3-1l-.7-2.2A1 1 0 004.2 2H2.4C1.6 2 1 2.7 1 3.4A13 13 0 0012.6 15c.8 0 1.4-.6 1.4-1.4v-1.8a1 1 0 00-1-1z"/></svg>
+      <span>04 67 22 76 22</span>
+    </div>
+    <div class="detail">
+      <svg viewBox="0 0 16 16"><path d="M8 0C3.6 0 0 3.6 0 8s3.6 8 8 8 8-3.6 8-8-3.6-8-8-8zm.5 12H7v-1h1.5v1zm0-2H7V4h1.5v6z"/></svg>
+      <a href="https://avex-avocats.fr" target="_blank">avex-avocats.fr</a>
+    </div>
+    <div class="detail">
+      <svg viewBox="0 0 16 16"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm0 12.5a5.5 5.5 0 110-11 5.5 5.5 0 010 11z"/><path d="M8.5 4H7v5l4 2.5.75-1.2-3.25-2V4z"/></svg>
+      <span>Fond&eacute; en 1986</span>
+    </div>
+    <hr>
+    <div class="detail">
+      <svg viewBox="0 0 16 16"><path d="M14 3H2a1 1 0 00-1 1v8a1 1 0 001 1h12a1 1 0 001-1V4a1 1 0 00-1-1z"/></svg>
+      <span>Sp&eacute;cialit&eacute;s : Droit des Soci&eacute;t&eacute;s, Droit Fiscal, Droit Commercial, Droit Social, Professions Lib&eacute;rales</span>
+    </div>
+  </div>
+
+  <!-- Employees Card -->
+  <div class="side-card">
+    <h3>Employ&eacute;s sur LinkedIn</h3>
+    <p>6 employ&eacute;s</p>
+    <div class="employee-row">
+      <img class="employee-photo" src="https://www.avex-avocats.fr/project/resources/img/type9/equipesarradin.jpg" alt="Me Sarradin" onerror="this.outerHTML='<div style=&quot;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#3d1fb5,#5b3fd4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;flex-shrink:0&quot;>MS</div>'">
+      <div class="employee-info">
+        <div class="employee-name">Me Muriel Sarradin</div>
+        <div class="employee-title">Avocate au Barreau de Montpellier &middot; Droit des soci&eacute;t&eacute;s &amp; Droit fiscal</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pages similaires -->
+  <div class="side-card">
+    <h3>Pages similaires</h3>
+    <div class="similar-item">
+      <div class="similar-logo">FL</div>
+      <div>
+        <div class="similar-name">Fidal Montpellier</div>
+        <div class="similar-type">Cabinet d'avocats</div>
+      </div>
+      <button class="similar-follow">+ Suivre</button>
+    </div>
+    <div class="similar-item">
+      <div class="similar-logo">EY</div>
+      <div>
+        <div class="similar-name">EY Avocats</div>
+        <div class="similar-type">Cabinet d'avocats</div>
+      </div>
+      <button class="similar-follow">+ Suivre</button>
+    </div>
+    <div class="similar-item">
+      <div class="similar-logo">CJ</div>
+      <div>
+        <div class="similar-name">CJA Montpellier</div>
+        <div class="similar-type">Cabinet d'avocats</div>
+      </div>
+      <button class="similar-follow">+ Suivre</button>
+    </div>
+  </div>
+
+</div>
+</div><!-- /side-col -->
+
+</div><!-- /layout -->
+</div><!-- /page-wrap -->
+
+<script>
+// ===== FOLLOWER COUNTER ANIMATION =====
+function animateCounter(el, target, duration) {
+  const start = 0;
+  const startTime = performance.now();
+  function update(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    // Ease out cubic
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const current = Math.round(start + (target - start) * eased);
+    el.textContent = current.toLocaleString('fr-FR');
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+// Trigger counter on load
+document.addEventListener('DOMContentLoaded', function() {
+  const countEl = document.querySelector('.followers .count');
+  if (countEl) {
+    const target = parseInt(countEl.dataset.target);
+    setTimeout(() => animateCounter(countEl, target, 1800), 400);
+  }
+});
+
+// ===== SCROLL REVEAL FOR POSTS =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, index) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => {
+        entry.target.classList.add('visible');
+      }, index * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.post').forEach(post => observer.observe(post));
+
+// ===== LIKE TOGGLE =====
+function toggleLike(btn) {
+  const post = btn.closest('.post');
+  const countEl = post.querySelector('.like-count');
+  let num = parseInt(countEl.textContent.trim());
+
+  btn.classList.toggle('liked');
+  const svg = btn.querySelector('svg');
+
+  if (btn.classList.contains('liked')) {
+    svg.classList.add('like-bounce');
+    countEl.textContent = (num + 1);
+  } else {
+    countEl.textContent = (num - 1);
+  }
+
+  setTimeout(() => svg.classList.remove('like-bounce'), 400);
+}
+
+// ===== FOLLOW BUTTON =====
+function toggleFollow(btn) {
+  const span = btn.querySelector('span');
+  const svg = btn.querySelector('svg');
+  if (btn.dataset.following === '1') {
+    btn.dataset.following = '0';
+    span.textContent = 'Suivre';
+    svg.style.display = '';
+    btn.style.background = 'linear-gradient(135deg,#0a66c2,#0052a3)';
+    btn.style.border = 'none';
+  } else {
+    btn.dataset.following = '1';
+    span.innerHTML = '&#10003; Abonn&eacute;';
+    svg.style.display = 'none';
+    btn.style.background = 'transparent';
+    btn.style.border = '1px solid rgba(126,184,247,0.3)';
+  }
+}
+
+// ===== TAB SWITCHING =====
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+  });
+});
+
+// ===== EXPAND POST ("Voir plus") =====
+function expandPost(el) {
+  const body = el.closest('.post-body');
+  const fullText = body.dataset.fulltext;
+  if (fullText) {
+    body.innerHTML = fullText.replace(/#(\w+)/g, '<span class="hashtag">#$1</span>');
+    body.style.maxHeight = 'none';
+  }
+}
+
+// ===== SIMILAR FOLLOW BUTTONS =====
+document.querySelectorAll('.similar-follow').forEach(btn => {
+  btn.addEventListener('click', function() {
+    if (this.dataset.on === '1') {
+      this.textContent = '+ Suivre';
+      this.dataset.on = '0';
+      this.style.background = 'transparent';
+      this.style.color = '';
+    } else {
+      this.innerHTML = '&#10003;';
+      this.dataset.on = '1';
+      this.style.background = 'rgba(126,184,247,0.1)';
+      this.style.color = 'var(--accent-link)';
+    }
+  });
+});
+</script>
+
+</body>
+</html>
