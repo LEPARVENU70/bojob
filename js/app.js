@@ -144,10 +144,18 @@
         return fetch(url)
             .then(function (res) {
                 if (!res.ok) throw new Error('HTTP ' + res.status);
-                return res.json();
+                return res.text();
+            })
+            .then(function (text) {
+                if (!text || !text.trim()) return {};
+                return JSON.parse(text);
             })
             .then(function (data) {
                 return fixAccentsObj(data);
+            })
+            .catch(function (err) {
+                console.warn('Failed to load prospect data:', err);
+                return {};
             });
     }
 
@@ -1103,20 +1111,17 @@
         var fallbackSearch = document.getElementById('fallbackSearch');
         if (fallbackSearch) fallbackSearch.style.display = 'none';
 
-        // Check HeyGen video + scroll video + data in parallel
-        Promise.all([
-            fetchProspectData(prospectId),
-            checkAsset('assets/' + prospectId + '_heygen.mp4')
-        ]).then(function (results) {
-            var data = results[0];
-            var videoUrl = results[1];
-
-            window.__prospectData = data;
-            populatePage(data, prospectId);
-
+        // Check HeyGen video independently (don't let data failure block video)
+        checkAsset('assets/' + prospectId + '_heygen.mp4').then(function (videoUrl) {
             if (videoUrl) {
                 setupHeyGenVideo(videoUrl);
             }
+        });
+
+        // Load prospect data separately
+        fetchProspectData(prospectId).then(function (data) {
+            window.__prospectData = data;
+            populatePage(data, prospectId);
 
             // Check if live demos exist for this prospect
             var demosSection = document.getElementById('live-demos');
